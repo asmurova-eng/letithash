@@ -10,7 +10,7 @@
       "es",
       "zh"
     ],
-    "theme_color": "#0b0914"
+    "theme_color": "#111111"
   },
   "campaign": {
     "name": "Let It Hash",
@@ -21,22 +21,25 @@
     "min_hashrate_ths": 100,
     "tiers": [
       {
-        "id": "light_snow",
+        "id": "tier1",
         "min": 100,
         "max": 499,
-        "winners": 3
+        "winners": 3,
+        "prize": "AirPods Pro 3"
       },
       {
-        "id": "heavy_snow",
+        "id": "tier2",
         "min": 500,
         "max": 1999,
-        "winners": 3
+        "winners": 3,
+        "prize": "Apple Watch 12"
       },
       {
-        "id": "hash_blizzard",
+        "id": "tier3",
         "min": 2000,
         "max": null,
-        "winners": 2
+        "winners": 2,
+        "prize": "iPhone 17 256GB"
       }
     ]
   },
@@ -74,27 +77,23 @@
     "_comment": "GTM ID вида GTM-XXXXXXX. Пока стоит плейсхолдер — GTM не загружается, события пишутся только в window.dataLayer (видно в консоли). GA4 ID вписывается в сам GTM-контейнер, сюда не нужен.",
     "gtm_id": "GTM-NKNVW2N2",
     "debug": false,
-    "utm_defaults": {
-      "_comment": "UTM для ссылок на emcd.io, если посетитель пришёл без своих UTM (иначе передаются его метки). utm_content всегда = id кнопки (hero_start_mining и т.д.).",
-      "utm_source": "letithash.com",
-      "utm_medium": "referral",
-      "utm_campaign": "let_it_hash"
-    },
     "passthrough_params": [
-      "utm_source",
-      "utm_medium",
-      "utm_campaign",
-      "utm_content",
       "utm_term",
       "utm_id",
+      "ref",
       "gclid",
       "fbclid",
-      "yclid",
-      "ref"
+      "yclid"
     ],
     "decorate_domains": [
       "emcd.io"
-    ]
+    ],
+    "utm": {
+      "_comment": "Как в оригинале letithash.emcd.io. Для каждой ссылки на emcd.io: utm_source/utm_medium — метки посетителя или значения ниже; utm_campaign — всегда campaign; utm_content — data-utm кнопки (если у посетителя был свой utm_content, он добавляется: <кнопка>__<его>); utm_term, utm_id, ref, gclid, fbclid, yclid — передаются как есть.",
+      "source": "landing",
+      "medium": "website",
+      "campaign": "let_it_hash_2026"
+    }
   },
   "consent": {
     "_comment": "Google Consent Mode v2. banner: 'all' — баннер всем; 'none' — без баннера. denied_regions — страны (ISO 3166-1), где аналитика выключена до согласия. Финальное решение — за Legal.",

@@ -1,300 +1,297 @@
-<!doctype html>
-<html lang="en" dir="ltr">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{{i18n.en.meta.title}}</title>
-  <meta name="description" content="{{i18n.en.meta.description}}">
-  <meta name="theme-color" content="{{site.theme_color}}">
-  <link rel="canonical" href="{{site.url}}/">
-  <link rel="alternate" hreflang="en" href="{{site.url}}/?lang=en">
-  <link rel="alternate" hreflang="ru" href="{{site.url}}/?lang=ru">
-  <link rel="alternate" hreflang="es" href="{{site.url}}/?lang=es">
-  <link rel="alternate" hreflang="zh" href="{{site.url}}/?lang=zh">
-  <link rel="alternate" hreflang="x-default" href="{{site.url}}/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="EMCD">
-  <meta property="og:url" content="{{site.url}}/">
-  <meta property="og:title" content="{{i18n.en.meta.title}}">
-  <meta property="og:description" content="{{i18n.en.meta.description}}">
-  <meta property="og:image" content="{{site.url}}/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{i18n.en.meta.title}}">
-  <meta name="twitter:description" content="{{i18n.en.meta.description}}">
-  <meta name="twitter:image" content="{{site.url}}/og-image.jpg">
-
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon.png" type="image/png">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v={{build.hash}}">
-  <link rel="stylesheet" href="/css/styles.css?v={{build.hash}}">
-  <!--ANALYTICS_HEAD-->
+<meta charset="utf-8">
+<!--ANALYTICS_HEAD-->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Let It Hash — EMCD Mining Pool</title>
+<meta name="description" content="Add BTC hashrate to EMCD Mining Pool from December 17 to January 9, keep it running for 14 days and enter the draw for iPhone 17, Apple Watch and AirPods Pro">
+<link rel="canonical" href="{{site.url}}/">
+<link rel="alternate" hreflang="en" href="{{site.url}}/?lang=en">
+<link rel="alternate" hreflang="ru" href="{{site.url}}/?lang=ru">
+<link rel="alternate" hreflang="es" href="{{site.url}}/?lang=es">
+<link rel="alternate" hreflang="zh-Hans" href="{{site.url}}/?lang=zh">
+<link rel="alternate" hreflang="x-default" href="{{site.url}}/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EMCD">
+<meta property="og:url" content="{{site.url}}/">
+<meta property="og:title" content="Let It Hash — EMCD Mining Pool">
+<meta property="og:description" content="Add BTC hashrate, mine for 14 days, enter the draw for 8 prizes. December 17 — January 9">
+<meta property="og:image" content="{{site.url}}/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Let It Hash — EMCD Mining Pool, December 17 — January 9. 8 prizes: iPhone 17, Apple Watch, AirPods Pro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Let It Hash — EMCD Mining Pool">
+<meta name="twitter:description" content="Add BTC hashrate, mine for 14 days, enter the draw for 8 prizes. December 17 — January 9">
+<meta name="twitter:image" content="{{site.url}}/og-image.jpg">
+<meta name="theme-color" content="#111111">
+<link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/miner-fan-beams.webp?v=2" as="image" fetchpriority="high">
+<link rel="stylesheet" href="/css/fonts.css?v={{build.hash}}">
+<link rel="stylesheet" href="/css/original.css?v={{build.hash}}">
+<link rel="stylesheet" href="/css/additions.css?v={{build.hash}}">
 </head>
 <body>
-  <!--ANALYTICS_BODY-->
-  <a class="skip" href="#prizes">Skip to content</a>
-  <canvas id="snow" aria-hidden="true"></canvas>
+<!--ANALYTICS_BODY-->
+<canvas id="snow" aria-hidden="true"></canvas>
 
-  <header class="header" id="top">
-    <div class="container header__row">
-      <a class="logo" href="#top" aria-label="EMCD">
-        <img src="/assets/emcd-logo-white.svg" alt="EMCD" width="86" height="24" data-fallback="logo">
-      </a>
-      <nav class="nav" id="nav" aria-label="Main">
-        <a href="#prizes" data-i18n="nav.prizes"></a>
-        <a href="#calc" data-i18n="nav.tier"></a>
-        <a href="#how" data-i18n="nav.how"></a>
-        <a href="#timeline" data-i18n="nav.dates"></a>
-        <a href="#faq" data-i18n="nav.faq"></a>
-      </nav>
-      <div class="header__right">
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" class="lang__btn" data-lang="en">EN</button>
-          <button type="button" class="lang__btn" data-lang="ru">RU</button>
-          <button type="button" class="lang__btn" data-lang="es">ES</button>
-          <button type="button" class="lang__btn" data-lang="zh">中文</button>
-        </div>
-        <a class="btn btn--primary btn--sm" href="{{links.registration}}" data-cta="header_join" data-i18n="nav.join"></a>
-        <button type="button" class="burger" aria-controls="nav" aria-expanded="false"><span class="sr" data-i18n="nav.menu"></span><i></i></button>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="EMCD — Let It Hash">
+      <img src="/assets/emcd-logo-white.svg" alt="EMCD" width="72" height="20">
+      <span>Let It Hash</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#prizes" data-i18n="nav.prizes">Prizes</a>
+      <a href="#calc" data-i18n="nav.calc">Your tier</a>
+      <a href="#how" data-i18n="nav.how">How to join</a>
+      <a href="#timeline" data-i18n="nav.timeline">Dates</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
       </div>
+      <a class="btn btn-primary btn-sm reg" data-utm="header" href="{{links.registration}}" data-i18n="cta.join">Join</a>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero" data-section="hero">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <p class="kicker" data-i18n="hero.kicker"></p>
-          <h1 class="hero__title" data-i18n="hero.title"></h1>
-          <p class="hero__subtitle" data-i18n="hero.subtitle"></p>
-          <p class="hero__dates" data-i18n="hero.dates"></p>
-
-          <div class="countdown" id="countdown" data-deadline="{{campaign.join_deadline}}">
-            <p class="countdown__label" data-i18n="countdown.label"></p>
-            <div class="countdown__grid">
-              <div><b data-unit="d">00</b><span data-i18n="countdown.d"></span></div>
-              <div><b data-unit="h">00</b><span data-i18n="countdown.h"></span></div>
-              <div><b data-unit="m">00</b><span data-i18n="countdown.m"></span></div>
-              <div><b data-unit="s">00</b><span data-i18n="countdown.s"></span></div>
-            </div>
-            <p class="countdown__closed" hidden data-i18n="countdown.closed"></p>
-          </div>
-
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="{{links.registration}}" data-cta="hero_start_mining" data-i18n="hero.cta"></a>
-            <div class="promo">
-              <span class="promo__label" data-i18n="hero.promo_label"></span>
-              <code class="promo__code">{{campaign.promo_code}}</code>
-              <button type="button" class="promo__copy" data-copy="{{campaign.promo_code}}" data-location="hero">
-                <span data-i18n="hero.copy"></span>
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="hero__art">
-          <img src="/assets/campaign/hero-badges.webp" alt="" width="1200" height="1361" fetchpriority="high">
-        </div>
-      </div>
-      <div class="container">
-        <ul class="stats">
-          <li><b>8</b><span data-i18n="stats.prizes"></span></li>
-          <li><b>3</b><span data-i18n="stats.tiers"></span></li>
-          <li><b>14</b><span data-i18n="stats.days"></span></li>
-          <li><b>100</b><span data-i18n="stats.min"></span></li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="tapes" aria-hidden="true">
-      <div class="tape tape--a"><div class="tape__track" data-tape="ticker.winners"></div></div>
-      <div class="tape tape--b"><div class="tape__track" data-tape="ticker.promo"></div></div>
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-bg" src="/assets/miner-fan-beams.webp?v=2" alt="" width="2506" height="1080" fetchpriority="high">
+  <div class="wrap">
+    <div class="label" data-i18n="hero.label">EMCD Mining Pool · December 17 — January 9</div>
+    <h1>
+      <span class="row">Let It</span>
+      <span class="row hash">Hash<img class="spark" src="/assets/arrow-up-right.svg" alt=""><svg class="doodle" viewBox="0 0 639.295 151.628" fill="none" aria-hidden="true"><path fill="currentColor" d="M 46.444 90.157 L 45.696 84.744 L 46.69 95.615 L 46.444 90.157 Z M 490.373 70.22 L 490.128 64.761 L 490.373 70.22 Z M 491.759 75.371 L 489.232 70.527 L 491.759 75.371 Z M 603.326 13.169 L 602.578 7.756 L 603.326 13.169 Z M 0 0 L -0.07 5.464 L 602.917 13.194 L 602.987 7.731 L 603.057 2.267 L 0.07 -5.464 L 0 0 Z M 603.326 13.169 L 602.578 7.756 L 45.696 84.744 L 46.444 90.157 L 47.193 95.57 L 604.074 18.581 L 603.326 13.169 Z M 46.444 90.157 L 46.69 95.615 L 490.618 75.679 L 490.373 70.22 L 490.128 64.761 L 46.199 84.698 L 46.444 90.157 Z M 491.759 75.371 L 489.232 70.527 L 343.074 146.783 L 345.602 151.628 L 348.129 156.472 L 494.287 80.216 L 491.759 75.371 Z M 490.373 70.22 L 490.618 75.679 C 487.697 75.81 486.639 71.88 489.232 70.527 L 491.759 75.371 L 494.287 80.216 C 502.064 76.158 498.891 64.368 490.128 64.761 L 490.373 70.22 Z M 602.987 7.731 L 602.917 13.194 C 602.334 13.187 601.568 12.922 600.973 12.296 C 600.45 11.745 600.256 11.125 600.225 10.632 C 600.194 10.139 600.31 9.501 600.761 8.889 C 601.273 8.194 602 7.836 602.578 7.756 L 603.326 13.169 L 604.074 18.581 C 614.116 17.193 613.193 2.397 603.057 2.267 L 602.987 7.731 Z"/></svg></span>
+    </h1>
+    <p class="lead" data-i18n="hero.lead">Add BTC hashrate to EMCD, keep it running for 14 days and enter the draw for iPhone 17, Apple Watch and AirPods Pro</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary reg" data-utm="hero" href="{{links.registration}}" data-i18n="cta.start">Start mining with EMCD</a>
+      <a class="btn btn-stroke reg" data-utm="hero_secondary" href="{{links.registration}}" data-i18n="cta.register">Create an account</a>
     </div>
+    <div class="promo">
+      <div><small data-i18n="promo.label">Campaign promo code</small><b data-promo>LETITHASH</b></div>
+      <button class="copy" type="button" data-copy data-copy-location="hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><span data-i18n="promo.copy">Copy</span></button>
+    </div>
+  </div>
+</section>
 
-    <!-- PRIZES -->
-    <section class="section" id="prizes" data-section="prizes">
-      <div class="container">
-        <p class="label" data-i18n="prizes.label"></p>
-        <h2 class="h2" data-i18n="prizes.title"></h2>
-        <p class="lead" data-i18n="prizes.text"></p>
-        <div class="tiers">
-          <article class="tier tier--1" data-tier="light_snow">
-            <div class="tier__media">
-              <img src="/assets/campaign/prize-airpods.webp" alt="" loading="lazy">
-              <div class="tier__tape" aria-hidden="true"><span>3 × AIRPODS PRO</span><span>3 × AIRPODS PRO</span><span>3 × AIRPODS PRO</span><span>3 × AIRPODS PRO</span></div>
-            </div>
-            <div class="tier__body">
-              <p class="tier__num"><span data-i18n="prizes.tier"></span> 1</p>
-              <h3 class="tier__name" data-i18n="tier.light_snow"></h3>
-              <p class="tier__range">100–499 <small>TH/s</small></p>
-              <p class="tier__prize" data-i18n="prize.light_snow"></p>
-              <p class="tier__winners">3 <span data-i18n="prizes.winners"></span></p>
-            </div>
-          </article>
-          <article class="tier tier--2" data-tier="heavy_snow">
-            <div class="tier__media">
-              <img src="/assets/campaign/prize-watch.webp" alt="" loading="lazy">
-              <div class="tier__tape" aria-hidden="true"><span>3 × APPLE WATCH</span><span>3 × APPLE WATCH</span><span>3 × APPLE WATCH</span><span>3 × APPLE WATCH</span></div>
-            </div>
-            <div class="tier__body">
-              <p class="tier__num"><span data-i18n="prizes.tier"></span> 2</p>
-              <h3 class="tier__name" data-i18n="tier.heavy_snow"></h3>
-              <p class="tier__range">500–1,999 <small>TH/s</small></p>
-              <p class="tier__prize" data-i18n="prize.heavy_snow"></p>
-              <p class="tier__winners">3 <span data-i18n="prizes.winners"></span></p>
-            </div>
-          </article>
-          <article class="tier tier--3" data-tier="hash_blizzard">
-            <div class="tier__media">
-              <img src="/assets/campaign/prize-iphone.webp" alt="" loading="lazy">
-              <div class="tier__tape" aria-hidden="true"><span>2 × IPHONE 17</span><span>2 × IPHONE 17</span><span>2 × IPHONE 17</span><span>2 × IPHONE 17</span></div>
-            </div>
-            <div class="tier__body">
-              <p class="tier__num"><span data-i18n="prizes.tier"></span> 3</p>
-              <h3 class="tier__name" data-i18n="tier.hash_blizzard"></h3>
-              <p class="tier__range">2,000+ <small>TH/s</small></p>
-              <p class="tier__prize" data-i18n="prize.hash_blizzard"></p>
-              <p class="tier__winners">2 <span data-i18n="prizes.winners"></span></p>
-            </div>
-          </article>
-        </div>
-        <div class="center">
-          <a class="btn btn--primary" href="{{links.registration}}" data-cta="prizes_create_account" data-i18n="prizes.cta"></a>
-        </div>
+<!-- COUNTDOWN + FACTS -->
+<section class="facts">
+  <div class="wrap">
+    <div class="cd" aria-live="off">
+      <div class="tile cd-head">
+        <b data-cd-title>Time left to join</b>
+        <span data-i18n="cd.dates">December 17, 2026 — January 9, 2027</span>
       </div>
-    </section>
+      <div class="tile"><div class="metric tabular" data-cd="d">00</div><div class="metric-label" data-i18n="cd.d">days</div></div>
+      <div class="tile"><div class="metric tabular" data-cd="h">00</div><div class="metric-label" data-i18n="cd.h">hours</div></div>
+      <div class="tile"><div class="metric tabular" data-cd="m">00</div><div class="metric-label" data-i18n="cd.m">minutes</div></div>
+      <div class="tile"><div class="metric tabular" data-cd="s">00</div><div class="metric-label" data-i18n="cd.s">seconds</div></div>
+    </div>
+    <div class="stats">
+      <div class="tile"><b class="tabular">8</b><span data-i18n="stat.prizes">prizes in the draw</span></div>
+      <div class="tile"><b class="tabular">3</b><span data-i18n="stat.tiers">hashrate tiers</span></div>
+      <div class="tile"><b class="tabular">14</b><span data-i18n="stat.days">days of mining in a row</span></div>
+      <div class="tile"><b class="tabular">100</b><span data-i18n="stat.min">TH/s to enter the draw</span></div>
+    </div>
+  </div>
+</section>
 
-    <!-- CALCULATOR -->
-    <section class="section section--alt" id="calc" data-section="calculator">
-      <div class="container calc">
-        <div class="calc__copy">
-          <p class="label" data-i18n="calc.label"></p>
-          <h2 class="h2" data-i18n="calc.title"></h2>
-          <p class="lead" data-i18n="calc.text"></p>
-        </div>
-        <div class="calc__card">
-          <label class="calc__label" for="hashrate" data-i18n="calc.slider"></label>
-          <p class="calc__value"><output id="hashrate-out">200</output> <small>TH/s</small></p>
-          <input type="range" id="hashrate" min="0" max="3000" step="10" value="200">
-          <div class="calc__ticks" aria-hidden="true"><span>0</span><span>1000</span><span>2000</span><span>3000+</span></div>
-          <div class="calc__result" id="calc-result" aria-live="polite">
-            <img class="calc__badge" id="calc-badge" src="/assets/campaign/badge-light-snow.webp" alt="" width="64" height="71">
-            <p class="calc__result-label" data-i18n="calc.result"></p>
-            <p class="calc__result-tier" id="calc-tier"></p>
-            <p class="calc__result-prize" id="calc-prize"></p>
-          </div>
-          <p class="calc__examples-label" data-i18n="calc.examples"></p>
-          <div class="calc__examples">
-            <button type="button" class="chip" data-hashrate="200">1 × S21 · 200</button>
-            <button type="button" class="chip" data-hashrate="600">3 × S21 · 600</button>
-            <button type="button" class="chip" data-hashrate="2000">10 × S21 · 2000</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOW TO JOIN -->
-    <section class="section" id="how" data-section="how_to_join">
-      <div class="container">
-        <p class="label" data-i18n="how.label"></p>
-        <h2 class="h2" data-i18n="how.title"></h2>
-        <ol class="steps">
-          <li><span class="steps__n">01</span><h3 data-i18n="how.s1.title"></h3><p data-i18n="how.s1.text"></p></li>
-          <li><span class="steps__n">02</span><h3 data-i18n="how.s2.title"></h3><p data-i18n="how.s2.text"></p></li>
-          <li><span class="steps__n">03</span><h3 data-i18n="how.s3.title"></h3><p data-i18n="how.s3.text"></p></li>
-          <li><span class="steps__n">04</span><h3 data-i18n="how.s4.title"></h3><p data-i18n="how.s4.text"></p></li>
-        </ol>
-        <div class="notes">
-          <article class="note"><p class="note__label" data-i18n="how.new.label"></p><h3 data-i18n="how.new.title"></h3><p data-i18n="how.new.text"></p></article>
-          <article class="note"><p class="note__label" data-i18n="how.existing.label"></p><h3 data-i18n="how.existing.title"></h3><p data-i18n="how.existing.text"></p></article>
-          <article class="note"><p class="note__label" data-i18n="how.returning.label"></p><h3 data-i18n="how.returning.title"></h3><p data-i18n="how.returning.text"></p></article>
-        </div>
-        <div class="center">
-          <a class="btn btn--primary" href="{{links.registration}}" data-cta="how_join_campaign" data-i18n="how.cta"></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- TIMELINE -->
-    <section class="section section--alt" id="timeline" data-section="timeline">
-      <div class="container">
-        <p class="label" data-i18n="timeline.label"></p>
-        <h2 class="h2" data-i18n="timeline.title"></h2>
-        <ol class="timeline">
-          <li><b data-i18n="timeline.t1.date"></b><p data-i18n="timeline.t1.text"></p></li>
-          <li><b data-i18n="timeline.t2.date"></b><p data-i18n="timeline.t2.text"></p></li>
-          <li><b data-i18n="timeline.t3.date"></b><p data-i18n="timeline.t3.text"></p></li>
-          <li><b data-i18n="timeline.t4.date"></b><p data-i18n="timeline.t4.text"></p></li>
-          <li><b data-i18n="timeline.t5.date"></b><p data-i18n="timeline.t5.text"></p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section" id="faq" data-section="faq">
-      <div class="container container--narrow">
-        <p class="label" data-i18n="faq.label"></p>
-        <h2 class="h2" data-i18n="faq.title"></h2>
-        <div class="faq">
-          <details data-faq="who_can_join"><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
-          <details data-faq="additional_hashrate"><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
-          <details data-faq="join_deadline"><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
-          <details data-faq="which_coin"><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
-          <details data-faq="multiple_prizes"><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
-          <details data-faq="winner_selection"><summary data-i18n="faq.q6"></summary><p data-i18n="faq.a6"></p></details>
-        </div>
-        <p class="center"><a class="link-arrow" href="/terms/" data-terms="faq" data-i18n="faq.terms_link"></a></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer" data-section="footer">
-    <div class="container footer__grid">
+<!-- PRIZES -->
+<section id="prizes" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
       <div>
-        <img src="/assets/emcd-logo-white.svg" alt="EMCD" width="86" height="24" data-fallback="logo">
-        <p class="footer__promo"><span data-i18n="footer.promo"></span> <code>{{campaign.promo_code}}</code>
-          <button type="button" class="promo__copy promo__copy--sm" data-copy="{{campaign.promo_code}}" data-location="footer"><span data-i18n="hero.copy"></span></button></p>
-        <p class="footer__note" data-i18n="footer.note"></p>
-        <p class="footer__note footer__note--sm" data-i18n="footer.apple"></p>
-        <p class="footer__links">
-          <a href="/terms/" data-terms="footer" data-i18n="footer.terms"></a>
-        </p>
-        <ul class="social" aria-label="EMCD social">
+        <div class="label" data-i18n="prizes.label">Prize pool</div>
+        <h2 style="margin-top:16px" data-i18n="prizes.title">Three tiers, eight prizes</h2>
+      </div>
+      <p class="lead" data-i18n="prizes.lead">Your tier depends on the additional BTC hashrate you bring. Winners are drawn at random within each tier</p>
+    </div>
+    <div class="tiers">
+      <article class="tile tier tier-1">
+        <img class="art art-prize" src="/assets/campaign/prize-airpods.webp" alt="AirPods Pro 3" loading="lazy" width="900" height="681">
+        <div class="num" data-i18n="tier1">Tier 1</div>
+        <div class="range tabular"><span data-i18n="tier1.range">100–499</span> <small>TH/s</small></div>
+        <h3>AirPods Pro 3</h3>
+        <div class="winners" data-i18n="w3">3 winners</div>
+        <a class="btn btn-stroke btn-block reg" data-utm="tier1" href="{{links.registration}}" data-i18n="tier.cta">Join the campaign</a>
+      </article>
+      <article class="tile tier tier-2">
+        <img class="art art-prize" src="/assets/campaign/prize-watch.webp" alt="Apple Watch 12" loading="lazy" width="900" height="760">
+        <div class="num" data-i18n="tier2">Tier 2</div>
+        <div class="range tabular"><span data-i18n="tier2.range">500–1,999</span> <small>TH/s</small></div>
+        <h3>Apple Watch 12</h3>
+        <div class="winners" data-i18n="w3">3 winners</div>
+        <a class="btn btn-stroke btn-block reg" data-utm="tier2" href="{{links.registration}}" data-i18n="tier.cta">Join the campaign</a>
+      </article>
+      <article class="tile tier tier-3">
+        <img class="art art-prize" src="/assets/campaign/prize-iphone.webp" alt="iPhone 17 256GB" loading="lazy" width="900" height="456">
+        <div class="num" data-i18n="tier3">Tier 3</div>
+        <div class="range tabular"><span data-i18n="tier3.range">2,000+</span> <small>TH/s</small></div>
+        <h3>iPhone 17 256GB</h3>
+        <div class="winners" data-i18n="w2">2 winners</div>
+        <a class="btn btn-white btn-block reg" data-utm="tier3" href="{{links.registration}}" data-i18n="tier.cta">Join the campaign</a>
+      </article>
+    </div>
+    <p class="footnote" data-i18n="prizes.note">* Each participant qualifies for one tier and can win one prize at most. For miners already on EMCD, only hashrate above the pre-campaign average counts</p>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc" style="padding-top:0">
+  <div class="wrap">
+    <div class="calc">
+      <div class="tile">
+        <div class="label" data-i18n="calc.label">Your tier</div>
+        <h2 style="margin-top:16px" data-i18n="calc.title">How much hashrate will you add</h2>
+        <label class="field-label" for="th" data-i18n="calc.field">Additional BTC hashrate</label>
+        <div class="input"><input id="th" class="tabular" type="number" inputmode="numeric" min="0" step="10" value="250"><span>TH/s</span></div>
+        <input id="thr" type="range" min="0" max="3000" step="10" value="250" aria-label="TH/s">
+        <div class="ticks tabular"><span>0</span><span>500</span><span>1000</span><span>2000</span><span>3000+</span></div>
+        <div class="chips">
+          <button class="chip" type="button" data-v="200">1 × S21 · 200</button>
+          <button class="chip" type="button" data-v="600">3 × S21 · 600</button>
+          <button class="chip" type="button" data-v="2000">10 × S21 · 2000</button>
+        </div>
+      </div>
+      <div class="tile result" aria-live="polite">
+        <div class="num" id="outTier">Tier 1</div>
+        <div class="prize" id="outPrize">AirPods Pro 3</div>
+        <div class="desc" id="outDesc"></div>
+        <div class="next" id="outNext"></div>
+        <div class="spacer"></div>
+        <a class="btn btn-primary reg" data-utm="calculator" href="{{links.registration}}" data-i18n="cta.start">Start mining with EMCD</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="label" data-i18n="how.label">How to join</div>
+        <h2 style="margin-top:16px" data-i18n="how.title">Four steps to the draw</h2>
+      </div>
+      <p class="lead" data-i18n="how.lead">Join any day until January 9. Your 14 days are counted from the moment you join</p>
+    </div>
+    <div class="steps">
+      <div class="tile step"><div class="num">01</div><h3 data-i18n="s1.t">Activate the promo code</h3><p data-i18n-html="s1.d">Sign up or log in to EMCD and activate <b data-promo>LETITHASH</b></p></div>
+      <div class="tile step"><div class="num">02</div><h3 data-i18n="s2.t">Point your BTC hashrate</h3><p data-i18n="s2.d">Connect new or additional hashrate to EMCD Mining Pool</p></div>
+      <div class="tile step"><div class="num">03</div><h3 data-i18n="s3.t">Keep mining for 14 days</h3><p data-i18n="s3.d">The additional hashrate stays on EMCD for 14 days in a row</p></div>
+      <div class="tile step"><div class="num">04</div><h3 data-i18n="s4.t">Enter the draw</h3><p data-i18n="s4.d">You compete within your tier. Winners are drawn after verification</p></div>
+    </div>
+    <div class="aud">
+      <div class="tile"><div class="label" data-i18n="a1.tag">New to EMCD</div><h3 data-i18n="a1.t">All connected hashrate counts</h3><p data-i18n="a1.d">Sign up, activate the code and point your ASICs to the pool</p></div>
+      <div class="tile"><div class="label" data-i18n="a2.tag">Already mining with EMCD</div><h3 data-i18n="a2.t">Scale up to move a tier higher</h3><p data-i18n="a2.d">Only hashrate above your pre-campaign average counts</p></div>
+      <div class="tile"><div class="label" data-i18n="a3.tag">Took a break</div><h3 data-i18n="a3.t">Come back to the pool</h3><p data-i18n="a3.d">Reconnect your ASICs and join on the same terms</p></div>
+    </div>
+    <div class="center"><a class="btn btn-primary reg" data-utm="how_it_works" href="{{links.registration}}" data-i18n="cta.join">Join</a></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="label" data-i18n="tl.label">Dates</div>
+        <h2 style="margin-top:16px" data-i18n="tl.title">Campaign timeline</h2>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="tl-item" data-date="2026-12-17"><div class="tl-date" data-i18n="tl1.d">Dec 17</div><p data-i18n="tl1.t">Launch, the promo code is active</p></div>
+      <div class="tl-item" data-date="2027-01-09"><div class="tl-date" data-i18n="tl2.d">Jan 9</div><p data-i18n="tl2.t">Last day to join</p></div>
+      <div class="tl-item" data-date="2027-01-23"><div class="tl-date" data-i18n="tl3.d">Jan 23</div><p data-i18n="tl3.t">14 days end for the last participants</p></div>
+      <div class="tl-item" data-date="2027-01-26"><div class="tl-date" data-i18n="tl4.d">Verification</div><p data-i18n="tl4.t">Participants are verified, winners are drawn in each tier</p></div>
+      <div class="tl-item" data-date="2027-02-01"><div class="tl-date" data-i18n="tl5.d">Prizes</div><p data-i18n="tl5.t">Winners are announced, prizes are delivered</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div>
+      <div class="label" data-i18n="faq.label">FAQ</div>
+      <h2 style="margin-top:16px" data-i18n="faq.title">Campaign terms</h2>
+      <p class="lead" style="font-size:18px" data-i18n="faq.lead">Questions left — contact EMCD support or your account manager</p>
+      <p class="faq-terms"><a href="/terms/" data-terms="faq" data-i18n="faq.terms_link">Read the full Terms & Conditions</a></p>
+    </div>
+    <div>
+      <details><summary><span data-i18n="q1">Who can take part</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.3995 9.39947C16.7314 9.06753 17.2687 9.06753 17.6006 9.39947C17.9325 9.73142 17.9326 10.2687 17.6006 10.6006L12.6006 15.6006C12.2687 15.9326 11.7314 15.9325 11.3995 15.6006L6.39947 10.6006C6.06753 10.2687 6.06753 9.73142 6.39947 9.39947C6.73142 9.06753 7.2687 9.06753 7.60064 9.39947L12.0001 13.7989L16.3995 9.39947Z"/></svg></summary><p data-i18n="a1">New, existing and inactive EMCD Mining Pool users in all regions — CIS, Global and APAC. Mechanics and the prize pool are shared.</p></details>
+      <details><summary><span data-i18n="q2">What counts as additional hashrate</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.3995 9.39947C16.7314 9.06753 17.2687 9.06753 17.6006 9.39947C17.9325 9.73142 17.9326 10.2687 17.6006 10.6006L12.6006 15.6006C12.2687 15.9326 11.7314 15.9325 11.3995 15.6006L6.39947 10.6006C6.06753 10.2687 6.06753 9.73142 6.39947 9.39947C6.73142 9.06753 7.2687 9.06753 7.60064 9.39947L12.0001 13.7989L16.3995 9.39947Z"/></svg></summary><p data-i18n="a2">For new miners — all BTC hashrate connected after activating the promo code. For existing miners — only hashrate above their pre-campaign average.</p></details>
+      <details><summary><span data-i18n="q3">Until when can I join</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.3995 9.39947C16.7314 9.06753 17.2687 9.06753 17.6006 9.39947C17.9325 9.73142 17.9326 10.2687 17.6006 10.6006L12.6006 15.6006C12.2687 15.9326 11.7314 15.9325 11.3995 15.6006L6.39947 10.6006C6.06753 10.2687 6.06753 9.73142 6.39947 9.39947C6.73142 9.06753 7.2687 9.06753 7.60064 9.39947L12.0001 13.7989L16.3995 9.39947Z"/></svg></summary><p data-i18n="a3">Until January 9, 2027. The 14 days are counted from the moment you join, so joining on the last day still counts.</p></details>
+      <details><summary><span data-i18n="q4">Which coin counts</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.3995 9.39947C16.7314 9.06753 17.2687 9.06753 17.6006 9.39947C17.9325 9.73142 17.9326 10.2687 17.6006 10.6006L12.6006 15.6006C12.2687 15.9326 11.7314 15.9325 11.3995 15.6006L6.39947 10.6006C6.06753 10.2687 6.06753 9.73142 6.39947 9.39947C6.73142 9.06753 7.2687 9.06753 7.60064 9.39947L12.0001 13.7989L16.3995 9.39947Z"/></svg></summary><p data-i18n="a4">Only BTC hashrate on EMCD Mining Pool.</p></details>
+      <details><summary><span data-i18n="q5">Can I win more than one prize</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.3995 9.39947C16.7314 9.06753 17.2687 9.06753 17.6006 9.39947C17.9325 9.73142 17.9326 10.2687 17.6006 10.6006L12.6006 15.6006C12.2687 15.9326 11.7314 15.9325 11.3995 15.6006L6.39947 10.6006C6.06753 10.2687 6.06753 9.73142 6.39947 9.39947C6.73142 9.06753 7.2687 9.06753 7.60064 9.39947L12.0001 13.7989L16.3995 9.39947Z"/></svg></summary><p data-i18n="a5">No. Each participant qualifies for one tier based on their additional hashrate and can win one prize at most.</p></details>
+      <details><summary><span data-i18n="q6">How winners are selected</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.3995 9.39947C16.7314 9.06753 17.2687 9.06753 17.6006 9.39947C17.9325 9.73142 17.9326 10.2687 17.6006 10.6006L12.6006 15.6006C12.2687 15.9326 11.7314 15.9325 11.3995 15.6006L6.39947 10.6006C6.06753 10.2687 6.06753 9.73142 6.39947 9.39947C6.73142 9.06753 7.2687 9.06753 7.60064 9.39947L12.0001 13.7989L16.3995 9.39947Z"/></svg></summary><p data-i18n="a6">At random within each tier, after all participants are verified. The last 14-day periods end no later than January 23. Results are published on EMCD official channels.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL BREAK -->
+<section class="final">
+  <img class="bg" src="/assets/coin-spotlight.webp?v=2" alt="" loading="lazy" width="1920" height="1080">
+  <div class="wrap">
+    <div class="label" data-i18n="final.label">December 17 — January 9</div>
+    <h2 style="margin-top:20px">Let It Hash</h2>
+    <p class="lead" data-i18n="final.lead">Add hashrate, keep it running for 14 days and enter the draw for 8 prizes</p>
+    <div class="row">
+      <a class="btn btn-primary reg" data-utm="footer_cta" href="{{links.registration}}" data-i18n="cta.start">Start mining with EMCD</a>
+      <div class="promo">
+        <div><small data-i18n="promo.label">Campaign promo code</small><b data-promo>LETITHASH</b></div>
+        <button class="copy" type="button" data-copy data-copy-location="final"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><span data-i18n="promo.copy">Copy</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="/assets/emcd-logo-white.svg" alt="EMCD" width="65" height="18">
+    <div class="foot-text">
+      <p data-i18n="foot.note">Prizes are handed over after winners are verified. EMCD may request additional information to confirm eligibility. Campaign terms may be updated; the current version is on this page.</p>
+      <p class="foot-apple" data-i18n="foot.apple">Apple is not a participant in or sponsor of this promotion.</p>
+      <div class="foot-links">
+        <a href="/terms/" data-terms="footer" data-i18n="foot.terms">Terms & Conditions</a>
+        <ul class="social" aria-label="EMCD">
           <li><a href="{{links.social.telegram.en}}" data-social="telegram" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg></a></li>
           <li><a href="{{links.social.x.en}}" data-social="x" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.3 4.7H5.4l11.3 14.5z"/></svg></a></li>
           <li><a href="{{links.social.linkedin}}" data-social="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/></svg></a></li>
         </ul>
       </div>
-      <div class="footer__cta">
-        <a class="btn btn--primary btn--lg" href="{{links.registration}}" data-cta="footer_join" data-i18n="footer.cta"></a>
-      </div>
-    </div>
-  </footer>
-
-  <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
-    <button type="button" class="sticky-cta__promo" data-copy="{{campaign.promo_code}}" data-location="sticky" tabindex="-1">
-      <code>{{campaign.promo_code}}</code><span data-i18n="hero.copy"></span>
-    </button>
-    <a class="btn btn--primary" href="{{links.registration}}" data-cta="mobile_sticky_join" tabindex="-1" data-i18n="nav.join"></a>
-  </div>
-
-  <div class="consent" id="consent" hidden role="dialog" aria-live="polite" aria-label="Cookies">
-    <p><span data-i18n="consent.text"></span> <a id="consent-privacy" href="#" hidden data-i18n="consent.privacy"></a></p>
-    <div class="consent__btns">
-      <button type="button" class="btn btn--ghost btn--sm" data-consent="denied" data-i18n="consent.decline"></button>
-      <button type="button" class="btn btn--primary btn--sm" data-consent="granted" data-i18n="consent.accept"></button>
     </div>
   </div>
+</footer>
 
-  <script src="/js/config.js?v={{build.hash}}"></script>
-  <script src="/js/i18n.js?v={{build.hash}}"></script>
-  <script src="/js/analytics.js?v={{build.hash}}"></script>
-  <script src="/js/app.js?v={{build.hash}}"></script>
+<div class="m-cta" id="mcta"><a class="btn btn-primary btn-block reg" data-utm="mobile_sticky" href="{{links.registration}}" data-i18n="cta.join">Join</a></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="consent" id="consent" hidden role="dialog" aria-live="polite" aria-label="Cookies">
+  <p><span data-i18n="consent.text">We use analytics cookies to understand how visitors use this page. You can accept or decline.</span> <a id="consent-privacy" href="#" hidden target="_blank" rel="noopener" data-i18n="consent.privacy">Privacy policy</a></p>
+  <div class="consent-btns">
+    <button type="button" class="btn btn-stroke btn-sm" data-consent="denied" data-i18n="consent.decline">Decline</button>
+    <button type="button" class="btn btn-primary btn-sm" data-consent="granted" data-i18n="consent.accept">Accept</button>
+  </div>
+</div>
+
+<script src="/js/config.js?v={{build.hash}}"></script>
+<script src="/js/i18n.js?v={{build.hash}}"></script>
+<script src="/js/analytics.js?v={{build.hash}}"></script>
+<script src="/js/app.js?v={{build.hash}}"></script>
 </body>
 </html>

@@ -75,7 +75,7 @@ function headSnippet(forcedLang) {
     if(L.indexOf(l)<0){try{l=localStorage.getItem("lih_lang")}catch(e){}}
     if(L.indexOf(l)<0){var n=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().slice(0,2);l=L.indexOf(n)>-1?n:D}}
   window.LIH_LANG=l;
-  var h=document.documentElement;h.lang=l==="zh"?"zh-CN":l;
+  var h=document.documentElement;h.lang=l==="zh"?"zh-Hans":l;
   if(${forcedLang ? "false" : "l!==D"}){h.className+=" i18n-pending";setTimeout(function(){h.classList.remove("i18n-pending")},1500)}
   window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};
   var G="granted",X="denied";
@@ -97,9 +97,9 @@ const bodySnippet = GTM_VALID
 fs.rmSync(DIST, { recursive: true, force: true });
 copyDir(SITE, DIST, (s) => s.startsWith(path.join(SITE, "i18n")) || /\.md$/i.test(s));
 
-const fontSrc = path.join(ROOT, "node_modules/@fontsource-variable/inter/files");
+const fontSrc = path.join(ROOT, "node_modules/@fontsource-variable/onest/files");
 fs.mkdirSync(path.join(DIST, "fonts"), { recursive: true });
-for (const f of ["inter-latin-wght-normal.woff2", "inter-latin-ext-wght-normal.woff2", "inter-cyrillic-wght-normal.woff2", "inter-cyrillic-ext-wght-normal.woff2"]) {
+for (const f of ["onest-latin-wght-normal.woff2", "onest-latin-ext-wght-normal.woff2", "onest-cyrillic-wght-normal.woff2", "onest-cyrillic-ext-wght-normal.woff2"]) {
   fs.copyFileSync(path.join(fontSrc, f), path.join(DIST, "fonts", f));
 }
 
@@ -120,7 +120,7 @@ const publicCfg = {
   analytics: {
     gtm_enabled: GTM_VALID,
     debug: !!cfg.analytics.debug,
-    utm_defaults: cfg.analytics.utm_defaults,
+    utm: { source: cfg.analytics.utm.source, medium: cfg.analytics.utm.medium, campaign: cfg.analytics.utm.campaign },
     passthrough_params: cfg.analytics.passthrough_params,
     decorate_domains: cfg.analytics.decorate_domains
   },
@@ -135,32 +135,35 @@ const buildHash = crypto.createHash("sha1")
   .digest("hex").slice(0, 8);
 
 /* ---------- Terms pages ---------- */
-const termsTpl = (l, title, html, note) => `<!doctype html>
-<html lang="${l === "zh" ? "zh-CN" : l}">
+const termsTpl = (l, title, html, note) => `<!DOCTYPE html>
+<html lang="${l === "zh" ? "zh-Hans" : l}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--ANALYTICS_HEAD:${l}-->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)} — Let It Hash</title>
 <meta name="description" content="${esc(title)}">
-<meta name="theme-color" content="${cfg.site.theme_color}">
+<meta name="theme-color" content="#111111">
 <link rel="canonical" href="${cfg.site.url}${termsUrls[l].startsWith("/") ? termsUrls[l] : "/terms/"}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.png" type="image/png">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/fonts.css?v={{build.hash}}">
-<link rel="stylesheet" href="/css/styles.css?v={{build.hash}}">
-<!--ANALYTICS_HEAD:${l}-->
+<link rel="stylesheet" href="/css/original.css?v={{build.hash}}">
+<link rel="stylesheet" href="/css/additions.css?v={{build.hash}}">
 </head>
 <body>
 <!--ANALYTICS_BODY-->
-<header class="header"><div class="container header__row">
-  <a class="logo" href="/?lang=${l}" aria-label="EMCD"><img src="/assets/emcd-logo-white.svg" alt="EMCD" width="86" height="24" onerror="this.outerHTML='<span class=logo-text>EMCD</span>'"></a>
-  <div class="header__right"><a class="btn btn--primary btn--sm" href="${esc(cfg.links.registration)}" data-cta="terms_join">${esc(i18n[l]["nav.join"] || i18n.en["nav.join"])}</a></div>
-</div></header>
-<main class="terms" data-section="terms"><div class="container container--narrow">
-  <a class="terms__back" href="/?lang=${l}">${esc(i18n[l]["terms.back"] || i18n.en["terms.back"])}</a>
-  <nav class="terms__langs" aria-label="Language">${LANGS.filter((x) => termsUrls[x].startsWith("/")).map((x) => `<a href="${termsUrls[x]}" data-terms-lang="${x}"${x === l ? ' aria-current="page"' : ""}>${esc(i18n[x]["lang.name"] || x.toUpperCase())}</a>`).join("")}</nav>
-  ${note ? `<p class="terms__note">${esc(note)}</p>` : ""}
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/?lang=${l}" aria-label="EMCD — Let It Hash"><img src="/assets/emcd-logo-white.svg" alt="EMCD" width="72" height="20"><span>Let It Hash</span></a>
+    <div class="nav-right"><a class="btn btn-primary btn-sm reg" data-utm="terms" href="${esc(cfg.links.registration)}">${esc(i18n[l]["cta.join"] || i18n.en["cta.join"])}</a></div>
+  </div>
+</header>
+<main class="terms-page" data-section="terms"><div class="wrap">
+  <a class="terms-back" href="/?lang=${l}">${esc(i18n[l]["terms.back"] || i18n.en["terms.back"])}</a>
+  <nav class="terms-langs" aria-label="Language">${LANGS.filter((x) => termsUrls[x].startsWith("/")).map((x) => `<a href="${termsUrls[x]}" data-terms-lang="${x}"${x === l ? ' aria-current="page"' : ""}>${esc(i18n[x]["lang.name"] || x.toUpperCase())}</a>`).join("")}</nav>
+  ${note ? `<p class="terms-note">${esc(note)}</p>` : ""}
   <article class="prose">${html}</article>
 </div></main>
 <script src="/js/config.js?v={{build.hash}}"></script>
@@ -211,14 +214,21 @@ for (const file of walk(DIST).filter((f) => f.endsWith(".html"))) {
   if (html.includes("<!--ANALYTICS_BODY-->")) html = html.replace("<!--ANALYTICS_BODY-->", bodySnippet);
   else if (bodySnippet && !html.includes("googletagmanager.com/ns.html")) html = html.replace(/<body([^>]*)>/i, `<body$1>${bodySnippet}`);
 
-  // Per-button UTM defaults baked into every EMCD CTA link (analytics.js replaces them with the visitor's own tags)
-  html = html.replace(/<a\b([^>]*?)\bhref="([^"]+)"([^>]*?)\bdata-cta="([^"]+)"([^>]*)>/g, (m, pre, href, mid, cta, post) => {
+  // Registration links: bake the default UTM tags (original scheme) so links are complete even without JS.
+  // analytics.js then swaps in the visitor's own utm_source/utm_medium and pass-through params.
+  html = html.replace(/<a\b([^>]*)>/g, (m, attrs) => {
+    const utm = (attrs.match(/\bdata-utm="([^"]+)"/) || [])[1];
+    const hrefM = attrs.match(/\bhref="([^"]+)"/);
+    if (!utm || !hrefM) return m;
     let u;
-    try { u = new URL(href.replace(/&amp;/g, "&")); } catch { return m; }
-    if (!(cfg.analytics.decorate_domains || []).some((d) => u.hostname === d || u.hostname.endsWith("." + d))) return m;
-    for (const [k, v] of Object.entries(cfg.analytics.utm_defaults || {})) if (k.startsWith("utm_")) u.searchParams.set(k, v);
-    u.searchParams.set("utm_content", cta);
-    return `<a${pre}href="${esc(u.toString())}"${mid}data-cta="${cta}"${post}>`;
+    try { u = new URL(hrefM[1].replace(/&amp;/g, "&")); } catch { return m; }
+    const U = cfg.analytics.utm;
+    u.searchParams.set("promo", cfg.campaign.promo_code);
+    u.searchParams.set("utm_source", U.source);
+    u.searchParams.set("utm_medium", U.medium);
+    u.searchParams.set("utm_campaign", U.campaign);
+    u.searchParams.set("utm_content", utm);
+    return m.replace(hrefM[0], `href="${esc(u.toString())}"`);
   });
 
   // No dependencies on the original subdomain
