@@ -1,6 +1,6 @@
 {
-  "meta.title": "Let It Hash — EMCD Майнинг-пул",
-  "meta.description": "Подключи BTC-хешрейт к EMCD Майнинг-пулу с 17 декабря по 9 января, майни 14 дней и участвуй в розыгрыше 8 призов.",
+  "meta.title": "EMCD Let It Hash — выиграй iPhone 17, Apple Watch, AirPods Pro",
+  "meta.description": "Подключи от 100 TH/s BTC-хешрейта к EMCD Майнинг-пулу с 17 декабря по 9 января, майни 14 дней подряд и участвуй в розыгрыше 8 призов. Промокод LETITHASH.",
   "lang.name": "RU",
   "nav.prizes": "Призы",
   "nav.tier": "Твоя категория",
@@ -105,5 +105,8 @@
   "terms.fallback_note": "Правила опубликованы на английском и русском языках. При расхождениях преимущественную силу имеет английская версия.",
   "ticker.winners": "8 ПОБЕДИТЕЛЕЙ",
   "ticker.promo": "ПРОМОКОД: LETITHASH",
-  "footer.apple": "Apple не является участником или спонсором данной акции."
+  "footer.apple": "Apple не является участником или спонсором данной акции.",
+  "og.title": "EMCD: Let It Hash — 8 призов для BTC-майнеров",
+  "og.description": "Подключи BTC-хешрейт к EMCD, майни 14 дней и выиграй iPhone 17, Apple Watch или AirPods Pro. 17 декабря – 9 января, промокод LETITHASH.",
+  "og.image_alt": "EMCD: Let It Hash. 17 декабря – 9 января. 8 победителей, промокод LETITHASH"
 }

@@ -1,6 +1,6 @@
 {
-  "meta.title": "Let It Hash — EMCD 矿池",
-  "meta.description": "12 月 17 日至 1 月 9 日期间向 EMCD 矿池接入 BTC 算力，连续挖矿 14 天，即可参与 8 份奖品抽奖。",
+  "meta.title": "EMCD Let It Hash — 赢取 iPhone 17、Apple Watch、AirPods Pro",
+  "meta.description": "12 月 17 日至 1 月 9 日向 EMCD 矿池新增至少 100 TH/s BTC 算力，连续挖矿 14 天，即可参与 8 份奖品抽奖。推广码 LETITHASH。",
   "lang.name": "中文",
   "nav.prizes": "奖品",
   "nav.tier": "你的档位",
@@ -105,5 +105,8 @@
   "terms.fallback_note": "条款以英文和俄文发布。如有不一致，以英文版本为准。",
   "ticker.winners": "8 位得奖者",
   "ticker.promo": "推广码：LETITHASH",
-  "footer.apple": "Apple 并非本活动的参与方或赞助方。"
+  "footer.apple": "Apple 并非本活动的参与方或赞助方。",
+  "og.title": "EMCD: Let It Hash — BTC 矿工 8 份好礼",
+  "og.description": "向 EMCD 新增 BTC 算力，连续挖矿 14 天，赢取 iPhone 17、Apple Watch 或 AirPods Pro。12 月 17 日 – 1 月 9 日，推广码 LETITHASH。",
+  "og.image_alt": "EMCD: Let It Hash。12 月 17 日 – 1 月 9 日。8 位得奖者，推广码 LETITHASH"
 }

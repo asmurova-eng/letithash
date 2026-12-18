@@ -1,37 +1,39 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="{{page.html_lang}}" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{{i18n.en.meta.title}}</title>
-  <meta name="description" content="{{i18n.en.meta.description}}">
+  <title>{{page.title}}</title>
+  <meta name="description" content="{{page.description}}">
   <meta name="theme-color" content="{{site.theme_color}}">
-  <link rel="canonical" href="{{site.url}}/">
-  <link rel="alternate" hreflang="en" href="{{site.url}}/?lang=en">
-  <link rel="alternate" hreflang="ru" href="{{site.url}}/?lang=ru">
-  <link rel="alternate" hreflang="es" href="{{site.url}}/?lang=es">
-  <link rel="alternate" hreflang="zh" href="{{site.url}}/?lang=zh">
-  <link rel="alternate" hreflang="x-default" href="{{site.url}}/">
+  <link rel="canonical" href="{{page.url}}">
+  <!--HREFLANG-->
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="EMCD">
-  <meta property="og:url" content="{{site.url}}/">
-  <meta property="og:title" content="{{i18n.en.meta.title}}">
-  <meta property="og:description" content="{{i18n.en.meta.description}}">
-  <meta property="og:image" content="{{site.url}}/og-image.jpg">
+  <meta property="og:url" content="{{page.url}}">
+  <meta property="og:locale" content="{{page.og_locale}}">
+  <!--OG_LOCALE_ALTERNATES-->
+  <meta property="og:title" content="{{page.og_title}}">
+  <meta property="og:description" content="{{page.og_description}}">
+  <meta property="og:image" content="{{page.og_image}}">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{page.og_image_alt}}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{i18n.en.meta.title}}">
-  <meta name="twitter:description" content="{{i18n.en.meta.description}}">
-  <meta name="twitter:image" content="{{site.url}}/og-image.jpg">
+  <meta name="twitter:site" content="@emcd_io">
+  <meta name="twitter:title" content="{{page.og_title}}">
+  <meta name="twitter:description" content="{{page.og_description}}">
+  <meta name="twitter:image" content="{{page.og_image}}">
+  <meta name="twitter:image:alt" content="{{page.og_image_alt}}">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/{{page.font_preload}}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/campaign/hero-badges-800.webp" imagesrcset="/assets/campaign/hero-badges-480.webp 480w, /assets/campaign/hero-badges-800.webp 800w, /assets/campaign/hero-badges.webp 1200w" imagesizes="(max-width: 860px) 210px, 45vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/fonts.css?v={{build.hash}}">
   <link rel="stylesheet" href="/css/styles.css?v={{build.hash}}">

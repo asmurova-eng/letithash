@@ -14,7 +14,7 @@
     if (LANGS.indexOf(next) === -1) next = "en";
     var prev = lang;
     lang = window.LIH_LANG = next;
-    document.documentElement.lang = next === "zh" ? "zh-CN" : next;
+    document.documentElement.lang = next === "zh" ? "zh-Hans" : next;
     var nodes = document.querySelectorAll("[data-i18n]");
     for (var i = 0; i < nodes.length; i++) {
       var v = t(nodes[i].getAttribute("data-i18n"));
@@ -40,9 +40,11 @@
     try { localStorage.setItem("lih_lang", next); } catch (e) {}
     if (userAction && prev !== next) {
       try {
+        // each language has its own URL (/, /ru/, /es/, /zh/) with its own SEO title and share preview
         var u = new URL(location.href);
-        u.searchParams.set("lang", next);
-        history.replaceState(null, "", u.pathname + u.search + u.hash);
+        u.searchParams.delete("lang");
+        var def = (CFG.site && CFG.site.default_language) || "en";
+        history.replaceState(null, "", (next === def ? "/" : "/" + next + "/") + u.search + u.hash);
       } catch (e) {}
       track("language_select", { language_from: prev, language_to: next });
     }

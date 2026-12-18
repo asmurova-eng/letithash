@@ -23,7 +23,7 @@ docs/DNS-NAMECHEAP.md      ← DNS-записи для домена
 ## Как это работает
 
 1. Любой коммит в `main` запускает **Build & deploy**: сборка → проверки → публикация. Через 1–2 минуты изменения видны на сайте.
-2. Сборка (`scripts/build.mjs`) подставляет значения из конфига, переносит EN-тексты в HTML, собирает страницы T&C из markdown, вставляет GTM и consent, создаёт `CNAME`, `sitemap.xml` и `robots.txt`.
+2. Сборка (`scripts/build.mjs`) создаёт отдельную страницу на каждый язык (`/`, `/ru/`, `/es/`, `/zh/` — со своими title, description, Open Graph и hreflang), подставляет значения из конфига, переносит EN-тексты в HTML, собирает страницы T&C из markdown, вставляет GTM и consent, создаёт `CNAME`, `sitemap.xml` и `robots.txt`.
 3. Проверка (`scripts/check.mjs`) остановит деплой, если найдёт битую внутреннюю ссылку, несуществующий якорь, незаполненный плейсхолдер, ссылку на `letithash.emcd.io` или недостающий перевод.
 
 ## Частые изменения (без программиста, прямо в GitHub через веб)
@@ -35,6 +35,8 @@ docs/DNS-NAMECHEAP.md      ← DNS-записи для домена
 | Включить аналитику | `config/site.config.json` → `analytics.gtm_id` |
 | Сменить домен | `config/site.config.json` → `site.url` + Settings → Pages → Custom domain |
 | Поменять текст на сайте | `site/i18n/<lang>.json` |
+| SEO-заголовок, описание, тексты превью для соцсетей | `site/i18n/<lang>.json` → `meta.title`, `meta.description`, `og.title`, `og.description`, `og.image_alt` |
+| Картинка превью для соцсетей | `site/og/og-<lang>.jpg` (1200×630); если файла для языка нет — берётся `og-en.jpg` |
 | Ссылка регистрации / промокод / дедлайн таймера | `config/site.config.json` → `links`, `campaign` |
 | Cookie-баннер, страны с opt-in | `config/site.config.json` → `consent` |
 | Фирменный шрифт Roobert PRO | положить `.woff2` в `site/fonts/roobert/` (имена — в README там же) |

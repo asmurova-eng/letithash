@@ -1,6 +1,6 @@
 {
-  "meta.title": "Let It Hash — EMCD Mining Pool",
-  "meta.description": "Añade hashrate de BTC a EMCD Mining Pool del 17 de diciembre al 9 de enero, mantenlo 14 días y participa en el sorteo de 8 premios.",
+  "meta.title": "EMCD Let It Hash — gana iPhone 17, Apple Watch, AirPods Pro",
+  "meta.description": "Añade 100+ TH/s de BTC a EMCD Mining Pool del 17 dic al 9 ene, mina 14 días seguidos y participa en el sorteo de 8 premios. Código LETITHASH.",
   "lang.name": "ES",
   "nav.prizes": "Premios",
   "nav.tier": "Tu nivel",
@@ -105,5 +105,8 @@
   "terms.fallback_note": "Los Términos se publican en inglés y ruso. En caso de discrepancia, prevalece la versión en inglés.",
   "ticker.winners": "8 GANADORES",
   "ticker.promo": "CÓDIGO PROMOCIONAL: LETITHASH",
-  "footer.apple": "Apple no participa ni patrocina esta promoción."
+  "footer.apple": "Apple no participa ni patrocina esta promoción.",
+  "og.title": "EMCD: Let It Hash — 8 premios para mineros de BTC",
+  "og.description": "Añade hashrate de BTC a EMCD, mina 14 días y gana un iPhone 17, un Apple Watch o unos AirPods Pro. 17 dic – 9 ene, código LETITHASH.",
+  "og.image_alt": "EMCD: Let It Hash. 17 dic – 9 ene. 8 ganadores, código LETITHASH"
 }

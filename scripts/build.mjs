@@ -39,6 +39,27 @@ for (const l of LANGS) {
   termsUrls[l] = ext && ext.trim() ? ext.trim() : (l === cfg.site.default_language ? "/terms/" : `/terms/${l}/`);
 }
 
+/* ---------- Language pages: / (en, x-default), /ru/, /es/, /zh/ ---------- */
+const DEF = cfg.site.default_language;
+const homeUrl = (l) => (l === DEF ? "/" : `/${l}/`);
+const HTML_LANG = { en: "en", ru: "ru", es: "es", zh: "zh-Hans" };
+const OG_LOCALE = { en: "en_US", ru: "ru_RU", es: "es_ES", zh: "zh_CN" };
+const OG_IMAGE = (l) => (fs.existsSync(path.join(SITE, "og", `og-${l}.jpg`)) ? `/og/og-${l}.jpg` : `/og/og-${DEF}.jpg`);
+const FONT_PRELOAD = { ru: "inter-cyrillic-wght-normal.woff2" };
+function pageMeta(l) {
+  const d = { ...i18n[DEF], ...i18n[l] };
+  return {
+    lang: l, html_lang: HTML_LANG[l] || l, url: cfg.site.url + homeUrl(l),
+    title: d["meta.title"], description: d["meta.description"],
+    og_title: d["og.title"] || d["meta.title"], og_description: d["og.description"] || d["meta.description"],
+    og_image: cfg.site.url + OG_IMAGE(l), og_image_alt: d["og.image_alt"] || d["og.title"] || "",
+    og_locale: OG_LOCALE[l] || l, font_preload: FONT_PRELOAD[l] || "inter-latin-wght-normal.woff2"
+  };
+}
+const hreflangBlock = LANGS.map((l) => `<link rel="alternate" hreflang="${HTML_LANG[l] || l}" href="${cfg.site.url}${homeUrl(l)}">`).join("\n  ")
+  + `\n  <link rel="alternate" hreflang="x-default" href="${cfg.site.url}/">`;
+const ogAltBlock = (l) => LANGS.filter((x) => x !== l).map((x) => `<meta property="og:locale:alternate" content="${OG_LOCALE[x] || x}">`).join("\n  ");
+
 /* ---------- Helpers ---------- */
 function get(obj, dotted) {
   return dotted.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
@@ -75,7 +96,7 @@ function headSnippet(forcedLang) {
     if(L.indexOf(l)<0){try{l=localStorage.getItem("lih_lang")}catch(e){}}
     if(L.indexOf(l)<0){var n=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().slice(0,2);l=L.indexOf(n)>-1?n:D}}
   window.LIH_LANG=l;
-  var h=document.documentElement;h.lang=l==="zh"?"zh-CN":l;
+  var h=document.documentElement;h.lang=l==="zh"?"zh-Hans":l;
   if(${forcedLang ? "false" : "l!==D"}){h.className+=" i18n-pending";setTimeout(function(){h.classList.remove("i18n-pending")},1500)}
   window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};
   var G="granted",X="denied";
@@ -96,6 +117,15 @@ const bodySnippet = GTM_VALID
 /* ---------- Clean & copy ---------- */
 fs.rmSync(DIST, { recursive: true, force: true });
 copyDir(SITE, DIST, (s) => s.startsWith(path.join(SITE, "i18n")) || /\.md$/i.test(s));
+
+{
+  const tpl = read(path.join(DIST, "index.html"));
+  for (const l of LANGS) {
+    const out = l === DEF ? path.join(DIST, "index.html") : path.join(DIST, l, "index.html");
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, `<!--PAGE_LANG:${l}:${l === DEF ? "auto" : "forced"}-->\n` + tpl);
+  }
+}
 
 const fontSrc = path.join(ROOT, "node_modules/@fontsource-variable/inter/files");
 fs.mkdirSync(path.join(DIST, "fonts"), { recursive: true });
@@ -136,7 +166,7 @@ const buildHash = crypto.createHash("sha1")
 
 /* ---------- Terms pages ---------- */
 const termsTpl = (l, title, html, note) => `<!doctype html>
-<html lang="${l === "zh" ? "zh-CN" : l}">
+<html lang="${l === "zh" ? "zh-Hans" : l}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -154,11 +184,11 @@ const termsTpl = (l, title, html, note) => `<!doctype html>
 <body>
 <!--ANALYTICS_BODY-->
 <header class="header" data-section="header"><div class="container header__row">
-  <a class="logo" href="/?lang=${l}" aria-label="EMCD"><img src="/assets/emcd-logo-white.svg" alt="EMCD" width="86" height="24" onerror="this.outerHTML='<span class=logo-text>EMCD</span>'"></a>
+  <a class="logo" href="${homeUrl(l)}" aria-label="EMCD"><img src="/assets/emcd-logo-white.svg" alt="EMCD" width="86" height="24" onerror="this.outerHTML='<span class=logo-text>EMCD</span>'"></a>
   <div class="header__right"><a class="btn btn--primary btn--sm" href="${esc(cfg.links.registration)}" data-utm="terms">${esc(i18n[l]["nav.join"] || i18n.en["nav.join"])}</a></div>
 </div></header>
 <main class="terms" data-section="terms"><div class="container container--narrow">
-  <a class="terms__back" href="/?lang=${l}">${esc(i18n[l]["terms.back"] || i18n.en["terms.back"])}</a>
+  <a class="terms__back" href="${homeUrl(l)}">${esc(i18n[l]["terms.back"] || i18n.en["terms.back"])}</a>
   <nav class="terms__langs" aria-label="Language">${LANGS.filter((x) => termsUrls[x].startsWith("/")).map((x) => `<a href="${termsUrls[x]}" data-terms-lang="${x}"${x === l ? ' aria-current="page"' : ""}>${esc(i18n[x]["lang.name"] || x.toUpperCase())}</a>`).join("")}</nav>
   ${note ? `<p class="terms__note">${esc(note)}</p>` : ""}
   <article class="prose">${html}</article>
@@ -188,6 +218,13 @@ const ctx = { site: cfg.site, campaign: cfg.campaign, links: cfg.links, consent:
 
 for (const file of walk(DIST).filter((f) => f.endsWith(".html"))) {
   let html = read(file);
+  let pageLang = null, pageMode = null;
+  html = html.replace(/^<!--PAGE_LANG:(\w+):(\w+)-->\n/, (m, l, mode) => { pageLang = l; pageMode = mode; return ""; });
+  const pctx = pageLang ? { ...ctx, page: pageMeta(pageLang) } : ctx;
+  if (pageLang) {
+    html = html.replace("<!--HREFLANG-->", hreflangBlock).replace("<!--OG_LOCALE_ALTERNATES-->", ogAltBlock(pageLang));
+    if (pageMode === "forced") html = html.replace("<!--ANALYTICS_HEAD-->", `<!--ANALYTICS_HEAD:${pageLang}-->`);
+  }
 
   // {{placeholders}} from config / i18n
   html = html.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, key) => {
@@ -195,13 +232,13 @@ for (const file of walk(DIST).filter((f) => f.endsWith(".html"))) {
     if (key.startsWith("i18n.")) {
       const [, l, ...rest] = key.split(".");
       v = (i18n[l] || {})[rest.join(".")];
-    } else v = get(ctx, key);
+    } else v = get(pctx, key);
     if (v === undefined || v === null || typeof v === "object") throw new Error(`Unknown placeholder ${m} in ${path.relative(ROOT, file)}`);
     return esc(v);
   });
 
   // Pre-render default-language text into data-i18n elements (SEO, no-JS, no flash)
-  const def = i18n[cfg.site.default_language];
+  const def = { ...i18n[DEF], ...(i18n[pageLang || DEF] || {}) };
   html = html.replace(/(<(\w+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, inner, close) =>
     def[key] !== undefined ? open + esc(def[key]) + close : m);
 
@@ -240,9 +277,13 @@ fs.writeFileSync(path.join(DIST, "CNAME"), host + "\n");
 fs.writeFileSync(path.join(DIST, ".nojekyll"), "");
 fs.writeFileSync(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${cfg.site.url}/sitemap.xml\n`);
 const today = new Date().toISOString().slice(0, 10);
-const pages = ["/", ...LANGS.map((l) => termsUrls[l]).filter((u) => u.startsWith("/"))];
+const alt = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${HTML_LANG[l] || l}" href="${cfg.site.url}${homeUrl(l)}"/>`).join("\n")
+  + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${cfg.site.url}/"/>`;
+const homeEntries = LANGS.map((l) => `  <url>\n    <loc>${cfg.site.url}${homeUrl(l)}</loc>\n    <lastmod>${today}</lastmod>\n${alt}\n  </url>`);
+const termsEntries = LANGS.map((l) => termsUrls[l]).filter((u, i, a) => u.startsWith("/") && a.indexOf(u) === i)
+  .map((u) => `  <url>\n    <loc>${cfg.site.url}${u}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`);
 fs.writeFileSync(path.join(DIST, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${cfg.site.url}${p}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...homeEntries, ...termsEntries].join("\n")}\n</urlset>\n`);
 if (!fs.existsSync(path.join(DIST, "404.html"))) {
   fs.writeFileSync(path.join(DIST, "404.html"),
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Let It Hash</title><meta http-equiv="refresh" content="0; url=/"><script>location.replace("/"+location.search+location.hash)</script></head><body><a href="/">Let It Hash</a></body></html>\n`);
