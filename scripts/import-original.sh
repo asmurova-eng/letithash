@@ -40,12 +40,11 @@ rm -rf "$REF"; mkdir -p "$REF"
 cp -R "$HOSTDIR"/. "$REF"/
 rm -f "$REF/robots.txt"
 
-echo "→ Copying campaign assets into site/"
-mkdir -p "$ROOT/site/assets"
-[ -d "$HOSTDIR/assets" ] && cp -R "$HOSTDIR/assets"/. "$ROOT/site/assets"/
-for f in favicon.ico favicon.svg favicon.png apple-touch-icon.png og-image.jpg; do
-  [ -s "$HOSTDIR/$f" ] && cp "$HOSTDIR/$f" "$ROOT/site/$f" && echo "  ✓ $f"
-done
+if [ "${COPY_ASSETS:-0}" = "1" ]; then
+  echo "→ Copying original assets into site/ (COPY_ASSETS=1)"
+  mkdir -p "$ROOT/site/assets/original"
+  [ -d "$HOSTDIR/assets" ] && cp -R "$HOSTDIR/assets"/. "$ROOT/site/assets/original"/
+fi
 
 echo "→ Inventory"
 ( cd "$REF" && find . -type f | sort ) | tee "$ROOT/reference/INVENTORY.txt"

@@ -1,10 +1,8 @@
 name: Import original site
 
-# Run once by hand: Actions → "Import original site" → Run workflow.
-# Downloads letithash.emcd.io (HTML/CSS/JS + all campaign images) and opens a Pull Request with:
-#   - site/assets/*, favicon, og-image  → the real campaign images replace placeholders
-#   - reference/original/*              → exact copy of the original for 1:1 comparison
-# The original site itself is NOT modified in any way (read-only download).
+# Downloads letithash.emcd.io (read-only) on a GitHub runner and pushes the result to the branch
+# `import-original` (reference/ copy of the original page, for comparison only). Nothing is merged into main automatically.
+# Run: Actions → "Import original site" → Run workflow, or push any commit to the branch `run-import`.
 on:
   workflow_dispatch:
     inputs:
@@ -12,29 +10,28 @@ on:
         description: "Original site URL"
         default: "https://letithash.emcd.io"
         required: true
+  push:
+    branches: [run-import]
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   import:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Download original site
         run: bash scripts/import-original.sh
         env:
-          ORIGIN: ${{ inputs.origin }}
-      - name: Open pull request
-        uses: peter-evans/create-pull-request@v6
-        with:
-          branch: import-original
-          commit-message: "Import original campaign assets and reference copy"
-          title: "Import original Let It Hash assets"
-          body: |
-            Automated download of ${{ inputs.origin }}.
-            - `site/assets/`, favicon, og-image: original campaign images
-            - `reference/original/`: full copy of the original page for comparison
-            - `reference/TRACKING-FOUND.txt`, `BACKEND-CALLS.txt`: what the original uses
-            Check the preview, then merge.
+          ORIGIN: ${{ inputs.origin || 'https://letithash.emcd.io' }}
+      - name: Push to branch import-original
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout -B import-original
+          git add -A reference
+          git commit -m "Import original letithash.emcd.io (reference copy + assets)" || echo "nothing to commit"
+          git push -f origin import-original
