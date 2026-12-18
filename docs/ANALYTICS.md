@@ -25,41 +25,44 @@ page → window.dataLayer → Google Tag Manager → GA4
 4. In GTM → Variables → `GA4 Measurement ID`, replace `G-XXXXXXXXXX` with your real ID.
 5. Copy the container ID (`GTM-XXXXXXX`) into `config/site.config.json` → `analytics.gtm_id`, then commit. You can also set it as a repository Variable named `GTM_ID`.
 6. Test with GTM **Preview** on `https://letithash.com` and GA4 **DebugView**. Then click **Submit / Publish** in GTM.
-7. **GA4 → Admin → Custom definitions**: create event-scoped custom dimensions for `cta_id`, `cta_location`, `outbound_type`, `click_location`, `language_to`, `tier`, `faq_id`, `section_id`, `page_language`, `social_network`. Create a custom metric for `hashrate_ths`.
+7. **GA4 → Admin → Custom definitions**: create event-scoped custom dimensions for `cta`, `language`, `cta_location`, `outbound_type`, `click_location`, `language_to`, `tier`, `faq_id`, `section_id`, `page_language`, `social_network`. Create a custom metric for `hashrate_ths`.
 
 ## Events
+
+Event names and parameters of the original letithash.emcd.io landing are kept (it sent `sign_up_click` to the same GA4), so reports continue without a break.
 
 | Event | When | Parameters |
 |---|---|---|
 | `page_view` | automatic (GA4) | UTM, referrer, device, geo — GA4 collects these itself |
-| `cta_click` | click on a CTA button | `cta_id` (header_join, hero_start_mining, prizes_create_account, how_join_campaign, footer_join, mobile_sticky_join, terms_join), `cta_text`, `cta_location`, `link_url` |
-| `outbound_click` | any link leaving the site | `link_url`, `link_domain`, `outbound_type` = `emcd_registration` / `emcd` / `social` / `external`, `social_network` (telegram / x / linkedin) |
-| `terms_click` | click on the T&C link | `click_location` (faq / footer), `terms_language` |
+| `sign_up_click` | click on any registration button | `cta` (header, hero, prizes, how_it_works, footer_cta, mobile_sticky, terms — same naming as the original), `language`, `link_url`, `cta_location`, `cta_text` |
+| `outbound_click` | other links leaving the site (social etc.) | `link_url`, `link_domain`, `outbound_type` = `social` / `emcd` / `external`, `social_network` |
+| `terms_click` | click on the T&C link | `click_location` (faq / footer), `language` |
 | `language_select` | language switch | `language_from`, `language_to` |
 | `promo_code_copy` | click on Copy | `click_location` (hero / footer / sticky) |
 | `tier_calculator` | calculator use (once, 0.8 s after the slider stops) | `hashrate_ths`, `tier`, `method` (slider / example) |
 | `faq_open` | an FAQ question is opened | `faq_id` |
 | `nav_click` | menu anchor click | `nav_target` |
-| `section_view` | a section is ≥35% visible, once per page view | `section_id` (hero, prizes, calculator, how_to_join, timeline, faq, footer) |
+| `section_view` | a section is ≥35% visible, once per page view | `section_id` |
 
-Every event also carries `campaign_id` and `page_language`.
+Every event also carries `campaign_id` and `page_language`. One click = one event (a registration click sends only `sign_up_click`).
 
-A click on a CTA that leads to emcd.io sends **one** `cta_click` (which button was clicked) and **one** `outbound_click` (that the visitor left for EMCD). These are two different measurements, not a duplicate. Count registration clicks by `outbound_type = emcd_registration`, and count clicks per button by `cta_id`.
-
-## What is not a conversion
-
-`cta_click` and `outbound_click` only show **intent**: the person clicked a button. They do not mean the person registered, activated the promo code, or connected hashrate. Do not mark them as campaign conversions.
-
-You can mark `outbound_click` with `outbound_type = emcd_registration` as a GA4 key event, but call it something like "Registration intent".
-
-Real campaign results come from **EMCD product analytics**: promo code activations of `LETITHASH`, connected TH/s, and the 14-day qualification. You can join them to this site's traffic through the UTM tags (see below).
+`sign_up_click` is a click, not a registration, promo activation or participation — those come from EMCD (emcd.io GA4 events and product analytics by promo code `LETITHASH`).
 
 ## UTM and attribution to EMCD
 
-- When a visitor arrives, the site saves their UTM tags and click IDs (`gclid`, `fbclid`, `yclid`) for the session. It then adds them to every link to `emcd.io`. The `promo=LETITHASH` parameter is kept.
-- If the visitor arrived without UTM tags, the links get the defaults from `analytics.utm_defaults`: `utm_source=letithash.com&utm_medium=referral&utm_campaign=let_it_hash`. EMCD analytics will then see that the traffic came from this site.
-- **Cross-domain (optional)**: this only works if emcd.io uses **the same** GA4 property. In that case, go to GA4 → Data stream → Configure tag settings → Configure your domains and add `letithash.com` and `emcd.io`. gtag will then add `_gl` to the links, and the session will continue on emcd.io. If emcd.io uses a different GA4 property, the UTM tags above do the job.
-- **Check with EMCD's product/BI team**: does emcd.io keep `utm_*` and `promo` through registration, and does it save them to the user account? Without that, nobody can link a registration to its traffic source.
+Same scheme as the original landing (`config/site.config.json` → `analytics.utm`):
+
+| Parameter | Value |
+|---|---|
+| `promo` | `LETITHASH` |
+| `utm_source` | visitor's own `utm_source`, otherwise `landing` |
+| `utm_medium` | visitor's own `utm_medium`, otherwise `website` |
+| `utm_campaign` | always `let_it_hash_2026` |
+| `utm_content` | button (`hero`, `header`, `prizes`, …); if the visitor arrived with `utm_content`, it is appended: `hero__tg_ru_launch` |
+| `utm_term`, `utm_id`, `ref`, `gclid`, `fbclid`, `yclid` | passed through |
+
+The visitor's tags are remembered for the whole session (also after changing language or opening T&C).
+Cross-domain: same GA4 property as emcd.io — add `letithash.com` and `emcd.io` in the emcd.io stream → Configure tag settings → Configure your domains; add `letithash.com` to List unwanted referrals.
 
 ## Consent (Consent Mode v2)
 

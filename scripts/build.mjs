@@ -120,7 +120,7 @@ const publicCfg = {
   analytics: {
     gtm_enabled: GTM_VALID,
     debug: !!cfg.analytics.debug,
-    utm_defaults: cfg.analytics.utm_defaults,
+    utm: { source: cfg.analytics.utm.source, medium: cfg.analytics.utm.medium, campaign: cfg.analytics.utm.campaign },
     passthrough_params: cfg.analytics.passthrough_params,
     decorate_domains: cfg.analytics.decorate_domains
   },
@@ -153,9 +153,9 @@ const termsTpl = (l, title, html, note) => `<!doctype html>
 </head>
 <body>
 <!--ANALYTICS_BODY-->
-<header class="header"><div class="container header__row">
+<header class="header" data-section="header"><div class="container header__row">
   <a class="logo" href="/?lang=${l}" aria-label="EMCD"><img src="/assets/emcd-logo-white.svg" alt="EMCD" width="86" height="24" onerror="this.outerHTML='<span class=logo-text>EMCD</span>'"></a>
-  <div class="header__right"><a class="btn btn--primary btn--sm" href="${esc(cfg.links.registration)}" data-cta="terms_join">${esc(i18n[l]["nav.join"] || i18n.en["nav.join"])}</a></div>
+  <div class="header__right"><a class="btn btn--primary btn--sm" href="${esc(cfg.links.registration)}" data-utm="terms">${esc(i18n[l]["nav.join"] || i18n.en["nav.join"])}</a></div>
 </div></header>
 <main class="terms" data-section="terms"><div class="container container--narrow">
   <a class="terms__back" href="/?lang=${l}">${esc(i18n[l]["terms.back"] || i18n.en["terms.back"])}</a>
@@ -184,7 +184,7 @@ for (const l of LANGS) {
 
 /* ---------- Process every HTML file ---------- */
 const originHost = new URL(cfg.site.original_url).host;
-const ctx = { site: cfg.site, campaign: cfg.campaign, links: cfg.links, build: { hash: buildHash }, i18n };
+const ctx = { site: cfg.site, campaign: cfg.campaign, links: cfg.links, consent: cfg.consent, build: { hash: buildHash }, i18n };
 
 for (const file of walk(DIST).filter((f) => f.endsWith(".html"))) {
   let html = read(file);
@@ -211,14 +211,21 @@ for (const file of walk(DIST).filter((f) => f.endsWith(".html"))) {
   if (html.includes("<!--ANALYTICS_BODY-->")) html = html.replace("<!--ANALYTICS_BODY-->", bodySnippet);
   else if (bodySnippet && !html.includes("googletagmanager.com/ns.html")) html = html.replace(/<body([^>]*)>/i, `<body$1>${bodySnippet}`);
 
-  // Per-button UTM defaults baked into every EMCD CTA link (analytics.js replaces them with the visitor's own tags)
-  html = html.replace(/<a\b([^>]*?)\bhref="([^"]+)"([^>]*?)\bdata-cta="([^"]+)"([^>]*)>/g, (m, pre, href, mid, cta, post) => {
+  // Registration links: bake the default UTM tags (original scheme) so links are complete even without JS.
+  // analytics.js then swaps in the visitor's own utm_source/utm_medium and pass-through params.
+  html = html.replace(/<a\b([^>]*)>/g, (m, attrs) => {
+    const utm = (attrs.match(/\bdata-utm="([^"]+)"/) || [])[1];
+    const hrefM = attrs.match(/\bhref="([^"]+)"/);
+    if (!utm || !hrefM) return m;
     let u;
-    try { u = new URL(href.replace(/&amp;/g, "&")); } catch { return m; }
-    if (!(cfg.analytics.decorate_domains || []).some((d) => u.hostname === d || u.hostname.endsWith("." + d))) return m;
-    for (const [k, v] of Object.entries(cfg.analytics.utm_defaults || {})) if (k.startsWith("utm_")) u.searchParams.set(k, v);
-    u.searchParams.set("utm_content", cta);
-    return `<a${pre}href="${esc(u.toString())}"${mid}data-cta="${cta}"${post}>`;
+    try { u = new URL(hrefM[1].replace(/&amp;/g, "&")); } catch { return m; }
+    const U = cfg.analytics.utm;
+    u.searchParams.set("promo", cfg.campaign.promo_code);
+    u.searchParams.set("utm_source", U.source);
+    u.searchParams.set("utm_medium", U.medium);
+    u.searchParams.set("utm_campaign", U.campaign);
+    u.searchParams.set("utm_content", utm);
+    return m.replace(hrefM[0], `href="${esc(u.toString())}"`);
   });
 
   // No dependencies on the original subdomain

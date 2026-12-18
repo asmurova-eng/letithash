@@ -1,13 +1,13 @@
 {
   "exportFormatVersion": 2,
-  "exportTime": "2026-12-18 12:00:00",
+  "exportTime": "2026-12-18 14:00:00",
   "containerVersion": {
     "path": "accounts/0/containers/0/versions/0",
     "accountId": "0",
     "containerId": "0",
     "containerVersionId": "0",
-    "name": "Let It Hash — GA4 base",
-    "description": "GA4 (emcd.io web, stream emcd.io, G-TK6M5N27DJ) + one event tag for all Let It Hash dataLayer events.",
+    "name": "Let It Hash — GA4",
+    "description": "GA4 G-TK6M5N27DJ (property emcd.io web): Google tag + one event tag for all Let It Hash dataLayer events. sign_up_click keeps the original page's event name and params (cta, language, link_url).",
     "container": {
       "path": "accounts/0/containers/0",
       "accountId": "0",
@@ -138,12 +138,12 @@
                   {
                     "type": "TEMPLATE",
                     "key": "parameter",
-                    "value": "cta_id"
+                    "value": "cta"
                   },
                   {
                     "type": "TEMPLATE",
                     "key": "parameterValue",
-                    "value": "{{DLV - cta_id}}"
+                    "value": "{{DLV - cta}}"
                   }
                 ]
               },
@@ -153,12 +153,27 @@
                   {
                     "type": "TEMPLATE",
                     "key": "parameter",
-                    "value": "cta_text"
+                    "value": "language"
                   },
                   {
                     "type": "TEMPLATE",
                     "key": "parameterValue",
-                    "value": "{{DLV - cta_text}}"
+                    "value": "{{DLV - language}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "link_url"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - link_url}}"
                   }
                 ]
               },
@@ -183,12 +198,12 @@
                   {
                     "type": "TEMPLATE",
                     "key": "parameter",
-                    "value": "link_url"
+                    "value": "cta_text"
                   },
                   {
                     "type": "TEMPLATE",
                     "key": "parameterValue",
-                    "value": "{{DLV - link_url}}"
+                    "value": "{{DLV - cta_text}}"
                   }
                 ]
               },
@@ -228,12 +243,12 @@
                   {
                     "type": "TEMPLATE",
                     "key": "parameter",
-                    "value": "click_location"
+                    "value": "social_network"
                   },
                   {
                     "type": "TEMPLATE",
                     "key": "parameterValue",
-                    "value": "{{DLV - click_location}}"
+                    "value": "{{DLV - social_network}}"
                   }
                 ]
               },
@@ -243,12 +258,12 @@
                   {
                     "type": "TEMPLATE",
                     "key": "parameter",
-                    "value": "terms_language"
+                    "value": "click_location"
                   },
                   {
                     "type": "TEMPLATE",
                     "key": "parameterValue",
-                    "value": "{{DLV - terms_language}}"
+                    "value": "{{DLV - click_location}}"
                   }
                 ]
               },
@@ -371,21 +386,6 @@
                     "value": "{{DLV - section_id}}"
                   }
                 ]
-              },
-              {
-                "type": "MAP",
-                "map": [
-                  {
-                    "type": "TEMPLATE",
-                    "key": "parameter",
-                    "value": "social_network"
-                  },
-                  {
-                    "type": "TEMPLATE",
-                    "key": "parameterValue",
-                    "value": "{{DLV - social_network}}"
-                  }
-                ]
               }
             ]
           }
@@ -418,7 +418,7 @@
               {
                 "type": "TEMPLATE",
                 "key": "arg1",
-                "value": "^(cta_click|outbound_click|terms_click|language_select|promo_code_copy|tier_calculator|faq_open|nav_click|section_view)$"
+                "value": "^(sign_up_click|outbound_click|terms_click|language_select|promo_code_copy|tier_calculator|faq_open|nav_click|section_view)$"
               }
             ]
           }
@@ -492,7 +492,7 @@
         "accountId": "0",
         "containerId": "0",
         "variableId": "13",
-        "name": "DLV - cta_id",
+        "name": "DLV - cta",
         "type": "v",
         "parameter": [
           {
@@ -508,7 +508,7 @@
           {
             "type": "TEMPLATE",
             "key": "name",
-            "value": "cta_id"
+            "value": "cta"
           }
         ]
       },
@@ -516,7 +516,7 @@
         "accountId": "0",
         "containerId": "0",
         "variableId": "14",
-        "name": "DLV - cta_text",
+        "name": "DLV - language",
         "type": "v",
         "parameter": [
           {
@@ -532,7 +532,7 @@
           {
             "type": "TEMPLATE",
             "key": "name",
-            "value": "cta_text"
+            "value": "language"
           }
         ]
       },
@@ -540,30 +540,6 @@
         "accountId": "0",
         "containerId": "0",
         "variableId": "15",
-        "name": "DLV - cta_location",
-        "type": "v",
-        "parameter": [
-          {
-            "type": "INTEGER",
-            "key": "dataLayerVersion",
-            "value": "2"
-          },
-          {
-            "type": "BOOLEAN",
-            "key": "setDefaultValue",
-            "value": "false"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "name",
-            "value": "cta_location"
-          }
-        ]
-      },
-      {
-        "accountId": "0",
-        "containerId": "0",
-        "variableId": "16",
         "name": "DLV - link_url",
         "type": "v",
         "parameter": [
@@ -587,7 +563,55 @@
       {
         "accountId": "0",
         "containerId": "0",
+        "variableId": "16",
+        "name": "DLV - cta_location",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "cta_location"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
         "variableId": "17",
+        "name": "DLV - cta_text",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "cta_text"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "18",
         "name": "DLV - link_domain",
         "type": "v",
         "parameter": [
@@ -611,7 +635,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "18",
+        "variableId": "19",
         "name": "DLV - outbound_type",
         "type": "v",
         "parameter": [
@@ -635,7 +659,31 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "19",
+        "variableId": "20",
+        "name": "DLV - social_network",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "social_network"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "21",
         "name": "DLV - click_location",
         "type": "v",
         "parameter": [
@@ -659,31 +707,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "20",
-        "name": "DLV - terms_language",
-        "type": "v",
-        "parameter": [
-          {
-            "type": "INTEGER",
-            "key": "dataLayerVersion",
-            "value": "2"
-          },
-          {
-            "type": "BOOLEAN",
-            "key": "setDefaultValue",
-            "value": "false"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "name",
-            "value": "terms_language"
-          }
-        ]
-      },
-      {
-        "accountId": "0",
-        "containerId": "0",
-        "variableId": "21",
+        "variableId": "22",
         "name": "DLV - language_from",
         "type": "v",
         "parameter": [
@@ -707,7 +731,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "22",
+        "variableId": "23",
         "name": "DLV - language_to",
         "type": "v",
         "parameter": [
@@ -731,7 +755,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "23",
+        "variableId": "24",
         "name": "DLV - hashrate_ths",
         "type": "v",
         "parameter": [
@@ -755,7 +779,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "24",
+        "variableId": "25",
         "name": "DLV - tier",
         "type": "v",
         "parameter": [
@@ -779,7 +803,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "25",
+        "variableId": "26",
         "name": "DLV - method",
         "type": "v",
         "parameter": [
@@ -803,7 +827,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "26",
+        "variableId": "27",
         "name": "DLV - faq_id",
         "type": "v",
         "parameter": [
@@ -827,7 +851,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "27",
+        "variableId": "28",
         "name": "DLV - nav_target",
         "type": "v",
         "parameter": [
@@ -851,7 +875,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "28",
+        "variableId": "29",
         "name": "DLV - section_id",
         "type": "v",
         "parameter": [
@@ -869,30 +893,6 @@
             "type": "TEMPLATE",
             "key": "name",
             "value": "section_id"
-          }
-        ]
-      },
-      {
-        "accountId": "0",
-        "containerId": "0",
-        "variableId": "29",
-        "name": "DLV - social_network",
-        "type": "v",
-        "parameter": [
-          {
-            "type": "INTEGER",
-            "key": "dataLayerVersion",
-            "value": "2"
-          },
-          {
-            "type": "BOOLEAN",
-            "key": "setDefaultValue",
-            "value": "false"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "name",
-            "value": "social_network"
           }
         ]
       }

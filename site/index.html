@@ -32,6 +32,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/campaign/hero-badges-800.webp" imagesrcset="/assets/campaign/hero-badges-480.webp 480w, /assets/campaign/hero-badges-800.webp 800w, /assets/campaign/hero-badges.webp 1200w" imagesizes="(max-width: 860px) 210px, 45vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/fonts.css?v={{build.hash}}">
   <link rel="stylesheet" href="/css/styles.css?v={{build.hash}}">
   <!--ANALYTICS_HEAD-->
@@ -41,7 +42,7 @@
   <a class="skip" href="#prizes">Skip to content</a>
   <canvas id="snow" aria-hidden="true"></canvas>
 
-  <header class="header" id="top">
+  <header class="header" id="top" data-section="header">
     <div class="container header__row">
       <a class="logo" href="#top" aria-label="EMCD">
         <img src="/assets/emcd-logo-white.svg" alt="EMCD" width="86" height="24" data-fallback="logo">
@@ -60,7 +61,7 @@
           <button type="button" class="lang__btn" data-lang="es">ES</button>
           <button type="button" class="lang__btn" data-lang="zh">中文</button>
         </div>
-        <a class="btn btn--primary btn--sm" href="{{links.registration}}" data-cta="header_join" data-i18n="nav.join"></a>
+        <a class="btn btn--primary btn--sm" href="{{links.registration}}" data-utm="header" data-i18n="nav.join"></a>
         <button type="button" class="burger" aria-controls="nav" aria-expanded="false"><span class="sr" data-i18n="nav.menu"></span><i></i></button>
       </div>
     </div>
@@ -88,7 +89,7 @@
           </div>
 
           <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="{{links.registration}}" data-cta="hero_start_mining" data-i18n="hero.cta"></a>
+            <a class="btn btn--primary btn--lg" href="{{links.registration}}" data-utm="hero" data-i18n="hero.cta"></a>
             <div class="promo">
               <span class="promo__label" data-i18n="hero.promo_label"></span>
               <code class="promo__code">{{campaign.promo_code}}</code>
@@ -99,7 +100,7 @@
           </div>
         </div>
         <div class="hero__art">
-          <img src="/assets/campaign/hero-badges.webp" alt="" width="1200" height="1361" fetchpriority="high">
+          <img src="/assets/campaign/hero-badges-800.webp" srcset="/assets/campaign/hero-badges-480.webp 480w, /assets/campaign/hero-badges-800.webp 800w, /assets/campaign/hero-badges.webp 1200w" sizes="(max-width: 860px) 210px, 45vw" alt="" width="1200" height="1361" fetchpriority="high" decoding="async">
         </div>
       </div>
       <div class="container">
@@ -126,7 +127,7 @@
         <div class="tiers">
           <article class="tier tier--1" data-tier="light_snow">
             <div class="tier__media">
-              <img src="/assets/campaign/prize-airpods.webp" alt="" loading="lazy">
+              <img src="/assets/campaign/prize-airpods-480.webp" srcset="/assets/campaign/prize-airpods-480.webp 480w, /assets/campaign/prize-airpods.webp 900w" sizes="(max-width: 860px) 80vw, 30vw" alt="" width="900" height="681" loading="lazy" decoding="async">
               <div class="tier__tape" aria-hidden="true"><span>3 × AIRPODS PRO</span><span>3 × AIRPODS PRO</span><span>3 × AIRPODS PRO</span><span>3 × AIRPODS PRO</span></div>
             </div>
             <div class="tier__body">
@@ -139,7 +140,7 @@
           </article>
           <article class="tier tier--2" data-tier="heavy_snow">
             <div class="tier__media">
-              <img src="/assets/campaign/prize-watch.webp" alt="" loading="lazy">
+              <img src="/assets/campaign/prize-watch-480.webp" srcset="/assets/campaign/prize-watch-480.webp 480w, /assets/campaign/prize-watch.webp 900w" sizes="(max-width: 860px) 80vw, 30vw" alt="" width="900" height="760" loading="lazy" decoding="async">
               <div class="tier__tape" aria-hidden="true"><span>3 × APPLE WATCH</span><span>3 × APPLE WATCH</span><span>3 × APPLE WATCH</span><span>3 × APPLE WATCH</span></div>
             </div>
             <div class="tier__body">
@@ -152,7 +153,7 @@
           </article>
           <article class="tier tier--3" data-tier="hash_blizzard">
             <div class="tier__media">
-              <img src="/assets/campaign/prize-iphone.webp" alt="" loading="lazy">
+              <img src="/assets/campaign/prize-iphone-480.webp" srcset="/assets/campaign/prize-iphone-480.webp 480w, /assets/campaign/prize-iphone.webp 900w" sizes="(max-width: 860px) 80vw, 30vw" alt="" width="900" height="456" loading="lazy" decoding="async">
               <div class="tier__tape" aria-hidden="true"><span>2 × IPHONE 17</span><span>2 × IPHONE 17</span><span>2 × IPHONE 17</span><span>2 × IPHONE 17</span></div>
             </div>
             <div class="tier__body">
@@ -165,7 +166,7 @@
           </article>
         </div>
         <div class="center">
-          <a class="btn btn--primary" href="{{links.registration}}" data-cta="prizes_create_account" data-i18n="prizes.cta"></a>
+          <a class="btn btn--primary" href="{{links.registration}}" data-utm="prizes" data-i18n="prizes.cta"></a>
         </div>
       </div>
     </section>
@@ -184,7 +185,7 @@
           <input type="range" id="hashrate" min="0" max="3000" step="10" value="200">
           <div class="calc__ticks" aria-hidden="true"><span>0</span><span>1000</span><span>2000</span><span>3000+</span></div>
           <div class="calc__result" id="calc-result" aria-live="polite">
-            <img class="calc__badge" id="calc-badge" src="/assets/campaign/badge-light-snow.webp" alt="" width="64" height="71">
+            <img class="calc__badge" id="calc-badge" src="/assets/campaign/badge-light-snow-160.webp" alt="" width="64" height="71">
             <p class="calc__result-label" data-i18n="calc.result"></p>
             <p class="calc__result-tier" id="calc-tier"></p>
             <p class="calc__result-prize" id="calc-prize"></p>
@@ -216,7 +217,7 @@
           <article class="note"><p class="note__label" data-i18n="how.returning.label"></p><h3 data-i18n="how.returning.title"></h3><p data-i18n="how.returning.text"></p></article>
         </div>
         <div class="center">
-          <a class="btn btn--primary" href="{{links.registration}}" data-cta="how_join_campaign" data-i18n="how.cta"></a>
+          <a class="btn btn--primary" href="{{links.registration}}" data-utm="how_it_works" data-i18n="how.cta"></a>
         </div>
       </div>
     </section>
@@ -264,6 +265,7 @@
         <p class="footer__note footer__note--sm" data-i18n="footer.apple"></p>
         <p class="footer__links">
           <a href="/terms/" data-terms="footer" data-i18n="footer.terms"></a>
+          <a href="{{consent.privacy_policy_url}}" target="_blank" rel="noopener" data-privacy data-i18n="consent.privacy"></a>
         </p>
         <ul class="social" aria-label="EMCD social">
           <li><a href="{{links.social.telegram.en}}" data-social="telegram" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg></a></li>
@@ -272,7 +274,7 @@
         </ul>
       </div>
       <div class="footer__cta">
-        <a class="btn btn--primary btn--lg" href="{{links.registration}}" data-cta="footer_join" data-i18n="footer.cta"></a>
+        <a class="btn btn--primary btn--lg" href="{{links.registration}}" data-utm="footer_cta" data-i18n="footer.cta"></a>
       </div>
     </div>
   </footer>
@@ -281,7 +283,7 @@
     <button type="button" class="sticky-cta__promo" data-copy="{{campaign.promo_code}}" data-location="sticky" tabindex="-1">
       <code>{{campaign.promo_code}}</code><span data-i18n="hero.copy"></span>
     </button>
-    <a class="btn btn--primary" href="{{links.registration}}" data-cta="mobile_sticky_join" tabindex="-1" data-i18n="nav.join"></a>
+    <a class="btn btn--primary" href="{{links.registration}}" data-utm="mobile_sticky" tabindex="-1" data-i18n="nav.join"></a>
   </div>
 
   <div class="consent" id="consent" hidden role="dialog" aria-live="polite" aria-label="Cookies">

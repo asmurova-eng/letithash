@@ -74,27 +74,23 @@
     "_comment": "GTM ID вида GTM-XXXXXXX. Пока стоит плейсхолдер — GTM не загружается, события пишутся только в window.dataLayer (видно в консоли). GA4 ID вписывается в сам GTM-контейнер, сюда не нужен.",
     "gtm_id": "GTM-NKNVW2N2",
     "debug": false,
-    "utm_defaults": {
-      "_comment": "UTM для ссылок на emcd.io, если посетитель пришёл без своих UTM (иначе передаются его метки). utm_content всегда = id кнопки (hero_start_mining и т.д.).",
-      "utm_source": "letithash.com",
-      "utm_medium": "referral",
-      "utm_campaign": "let_it_hash"
-    },
     "passthrough_params": [
-      "utm_source",
-      "utm_medium",
-      "utm_campaign",
-      "utm_content",
       "utm_term",
       "utm_id",
+      "ref",
       "gclid",
       "fbclid",
-      "yclid",
-      "ref"
+      "yclid"
     ],
     "decorate_domains": [
       "emcd.io"
-    ]
+    ],
+    "utm": {
+      "_comment": "Схема как у оригинального лендинга. Для каждой ссылки на emcd.io: utm_source/utm_medium — метки посетителя или значения ниже; utm_campaign — всегда campaign; utm_content — data-utm кнопки (если у посетителя был свой utm_content: <кнопка>__<его>); utm_term, utm_id, ref, gclid, fbclid, yclid — передаются как есть.",
+      "source": "landing",
+      "medium": "website",
+      "campaign": "let_it_hash_2026"
+    }
   },
   "consent": {
     "_comment": "Google Consent Mode v2. banner: 'all' — баннер всем; 'none' — без баннера. denied_regions — страны (ISO 3166-1), где аналитика выключена до согласия. Финальное решение — за Legal.",
@@ -133,6 +129,6 @@
       "GB",
       "CH"
     ],
-    "privacy_policy_url": ""
+    "privacy_policy_url": "https://emcd.io/privacy-policy/"
   }
 }

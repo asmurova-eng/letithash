@@ -38,7 +38,7 @@
       if (v) a.setAttribute("href", v);
     });
     try { localStorage.setItem("lih_lang", next); } catch (e) {}
-    if (userAction) {
+    if (userAction && prev !== next) {
       try {
         var u = new URL(location.href);
         u.searchParams.set("lang", next);
@@ -123,7 +123,7 @@
     var badge = document.getElementById("calc-badge");
     if (badge) {
       badge.hidden = !tier;
-      if (tier) badge.src = "/assets/campaign/badge-" + tier.id.replace(/_/g, "-") + ".webp";
+      if (tier) badge.src = "/assets/campaign/badge-" + tier.id.replace(/_/g, "-") + "-160.webp";
     }
     document.querySelectorAll(".tier").forEach(function (el) { el.classList.toggle("is-active", !!tier && el.getAttribute("data-tier") === tier.id); });
     document.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("is-active", parseInt(c.getAttribute("data-hashrate"), 10) === v); });
@@ -172,7 +172,7 @@
     if (!c || !c.getContext || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     var ctx = c.getContext("2d"), flakes = [], W, H, running = true, last = 0;
     var mobile = window.matchMedia && matchMedia("(max-width: 860px)").matches;
-    var dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+    var dpr = 1;                                   // 1× canvas: flakes are tiny, keeps GPU/CPU cost low on any screen
     function rand(a, b) { return a + Math.random() * (b - a); }
     function make(y) {
       var sparkle = Math.random() < 0.08;                 // a few bigger glinting flakes
@@ -243,7 +243,7 @@
   /* ---------- Mobile sticky CTA: visible once the hero button is off-screen, hidden over the footer ---------- */
   (function sticky() {
     var bar = document.getElementById("sticky-cta");
-    var hero = document.querySelector('[data-cta="hero_start_mining"]');
+    var hero = document.querySelector('[data-utm="hero"]');
     var foot = document.querySelector(".footer");
     if (!bar || !hero || !("IntersectionObserver" in window)) return;
     var heroVisible = true, footVisible = false;
