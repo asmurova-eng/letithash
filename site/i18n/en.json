@@ -102,5 +102,8 @@
   "consent.decline": "Decline",
   "consent.privacy": "Privacy policy",
   "terms.back": "Back to the campaign",
-  "terms.fallback_note": "The Terms are published in English and Russian. In case of inconsistency, the English version prevails."
+  "terms.fallback_note": "The Terms are published in English and Russian. In case of inconsistency, the English version prevails.",
+  "ticker.winners": "8 WINNERS",
+  "ticker.promo": "PROMO CODE: LETITHASH",
+  "footer.apple": "Apple is not a participant in or sponsor of this promotion."
 }

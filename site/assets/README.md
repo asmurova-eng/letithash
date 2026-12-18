@@ -1,12 +1,13 @@
 # Campaign assets
 
-Original campaign images go here (same file names as on letithash.emcd.io):
+## campaign/ — from the Let It Hash SMM kit (in use)
+- hero-badges.webp — stacked tier badges (hero)
+- badge-light-snow.webp / badge-heavy-snow.webp / badge-hash-blizzard.webp — tier badges (calculator)
+- prize-airpods.webp / prize-watch.webp / prize-iphone.webp — prize renders (tier cards)
+Extracted from the SMM PDFs with transparency, converted to WebP.
+og-image.jpg (site root) = 16x9-en visual; favicon = Hash Blizzard badge.
 
-- emcd-wordmark-light.svg — logo (header, footer, T&C pages)
-- miner-fan-beams.webp — hero background
-- coin-spotlight.webp — hero illustration
-- asics.webp — calculator illustration
-- pool-btc-silver.webp, pool-coins-stack.webp — additional illustrations
-
-They are downloaded automatically by the **Import original site** workflow.
-Until then, the page works without them (images are hidden, the logo falls back to text).
+## Root of assets/ — from the original letithash.emcd.io
+- emcd-wordmark-light.svg — EMCD logo (header/footer). Until it is imported, the logo falls back to the text "EMCD".
+Other originals (miner-fan-beams, coin-spotlight, asics, pool-*) are downloaded by the
+**Import original site** workflow for reference and can be swapped in if needed.

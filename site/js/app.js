@@ -40,6 +40,11 @@
       } catch (e) {}
       track("language_select", { language_from: prev, language_to: next });
     }
+    document.querySelectorAll("[data-tape]").forEach(function (tr) {
+      var txt = t(tr.getAttribute("data-tape")), html = "";
+      for (var j = 0; j < 12; j++) html += "<span>" + txt.replace(/[<>&]/g, "") + "</span>";
+      tr.innerHTML = html;
+    });
     updateCalc(false);
     tick();
     document.documentElement.classList.remove("i18n-pending");
@@ -109,6 +114,11 @@
     res.classList.toggle("is-below", !tier);
     document.getElementById("calc-tier").textContent = tier ? t("tier." + tier.id) : t("calc.below");
     document.getElementById("calc-prize").textContent = tier ? t("prize." + tier.id) : "";
+    var badge = document.getElementById("calc-badge");
+    if (badge) {
+      badge.hidden = !tier;
+      if (tier) badge.src = "/assets/campaign/badge-" + tier.id.replace(/_/g, "-") + ".webp";
+    }
     document.querySelectorAll(".tier").forEach(function (el) { el.classList.toggle("is-active", !!tier && el.getAttribute("data-tier") === tier.id); });
     document.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("is-active", parseInt(c.getAttribute("data-hashrate"), 10) === v); });
     if (userAction) {

@@ -2,7 +2,6 @@
   "meta.title": "Let It Hash — EMCD 矿池",
   "meta.description": "12 月 17 日至 1 月 9 日期间向 EMCD 矿池接入 BTC 算力，连续挖矿 14 天，即可参与 8 份奖品抽奖。",
   "lang.name": "中文",
-
   "nav.prizes": "奖品",
   "nav.tier": "你的档位",
   "nav.how": "参与方式",
@@ -10,7 +9,6 @@
   "nav.faq": "常见问题",
   "nav.join": "参加",
   "nav.menu": "菜单",
-
   "hero.kicker": "EMCD 矿池 · 节日活动",
   "hero.title": "Let It Hash",
   "hero.subtitle": "向 EMCD 接入 BTC 算力，连续运行 14 天，参与 iPhone 17、Apple Watch 和 AirPods Pro 抽奖",
@@ -19,19 +17,16 @@
   "hero.promo_label": "推广码",
   "hero.copy": "复制",
   "hero.copied": "已复制",
-
   "countdown.label": "距报名截止",
   "countdown.d": "天",
   "countdown.h": "时",
   "countdown.m": "分",
   "countdown.s": "秒",
   "countdown.closed": "报名已截止。获奖者将在 EMCD 官方渠道公布。",
-
   "stats.prizes": "份抽奖奖品",
   "stats.tiers": "个算力档位",
   "stats.days": "天连续挖矿",
   "stats.min": "TH/s 即可参与抽奖",
-
   "prizes.label": "奖池",
   "prizes.title": "三个档位，八份奖品",
   "prizes.text": "档位取决于你在 14 天挖矿期内新增 BTC 算力的平均值。每个档位内随机抽取获奖者。",
@@ -44,7 +39,6 @@
   "prize.light_snow": "AirPods Pro 3",
   "prize.heavy_snow": "Apple Watch 12",
   "prize.hash_blizzard": "iPhone 17 256GB",
-
   "calc.label": "你的档位",
   "calc.title": "你将新增多少算力",
   "calc.text": "档位取决于你向 EMCD 新增的 BTC 算力。拖动滑块或选择示例。",
@@ -52,7 +46,6 @@
   "calc.below": "至少新增 100 TH/s 才能参与抽奖",
   "calc.result": "你的档位",
   "calc.examples": "示例",
-
   "how.label": "参与方式",
   "how.title": "四步参与抽奖",
   "how.s1.title": "激活推广码",
@@ -73,7 +66,6 @@
   "how.returning.title": "回到矿池",
   "how.returning.text": "重新连接你的 ASIC 矿机，按相同条件参与。",
   "how.cta": "参加活动",
-
   "timeline.label": "日期",
   "timeline.title": "活动时间表",
   "timeline.t1.date": "12 月 17 日",
@@ -86,7 +78,6 @@
   "timeline.t4.text": "审核参与者，并在各档位内抽取获奖者。",
   "timeline.t5.date": "结果",
   "timeline.t5.text": "在 EMCD 官方渠道公布获奖者并发放奖品。",
-
   "faq.label": "常见问题",
   "faq.title": "活动条款",
   "faq.q1": "谁可以参加？",
@@ -102,17 +93,17 @@
   "faq.q6": "如何选出获奖者？",
   "faq.a6": "在所有参与者审核完成后，在每个档位内随机抽取。结果将在 EMCD 官方渠道公布。",
   "faq.terms_link": "阅读完整条款与条件",
-
   "footer.promo": "推广码",
   "footer.note": "奖品在审核通过后发放。EMCD 可能会要求提供额外信息以确认参与资格。条款可能变更，最新版本始终在本网站公布。",
   "footer.terms": "条款与条件",
   "footer.cta": "参加",
-
   "consent.text": "我们使用分析 Cookie 来了解访客如何使用本页面。你可以选择接受或拒绝。",
   "consent.accept": "接受",
   "consent.decline": "拒绝",
   "consent.privacy": "隐私政策",
-
   "terms.back": "返回活动页面",
-  "terms.fallback_note": "条款以英文和俄文发布。如有不一致，以英文版本为准。"
+  "terms.fallback_note": "条款以英文和俄文发布。如有不一致，以英文版本为准。",
+  "ticker.winners": "8 位得奖者",
+  "ticker.promo": "推广码：LETITHASH",
+  "footer.apple": "Apple 并非本活动的参与方或赞助方。"
 }

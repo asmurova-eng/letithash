@@ -136,7 +136,7 @@ const termsTpl = (l, title, html, note) => `<!doctype html>
 <meta name="description" content="${esc(title)}">
 <meta name="theme-color" content="${cfg.site.theme_color}">
 <link rel="canonical" href="${cfg.site.url}${termsUrls[l].startsWith("/") ? termsUrls[l] : "/terms/"}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="/css/fonts.css?v={{build.hash}}">
 <link rel="stylesheet" href="/css/styles.css?v={{build.hash}}">

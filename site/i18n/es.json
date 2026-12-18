@@ -2,7 +2,6 @@
   "meta.title": "Let It Hash — EMCD Mining Pool",
   "meta.description": "Añade hashrate de BTC a EMCD Mining Pool del 17 de diciembre al 9 de enero, mantenlo 14 días y participa en el sorteo de 8 premios.",
   "lang.name": "ES",
-
   "nav.prizes": "Premios",
   "nav.tier": "Tu nivel",
   "nav.how": "Cómo participar",
@@ -10,7 +9,6 @@
   "nav.faq": "FAQ",
   "nav.join": "Participar",
   "nav.menu": "Menú",
-
   "hero.kicker": "EMCD Mining Pool · Campaña de fiestas",
   "hero.title": "Let It Hash",
   "hero.subtitle": "Añade hashrate de BTC a EMCD, mantenlo activo 14 días y participa en el sorteo de iPhone 17, Apple Watch y AirPods Pro",
@@ -19,19 +17,16 @@
   "hero.promo_label": "Código promocional",
   "hero.copy": "Copiar",
   "hero.copied": "Copiado",
-
   "countdown.label": "Tiempo restante para unirte",
   "countdown.d": "días",
   "countdown.h": "h",
   "countdown.m": "min",
   "countdown.s": "s",
   "countdown.closed": "La inscripción ha terminado. Los ganadores se anunciarán en los canales oficiales de EMCD.",
-
   "stats.prizes": "premios en el sorteo",
   "stats.tiers": "niveles de hashrate",
   "stats.days": "días de minería seguidos",
   "stats.min": "TH/s para participar",
-
   "prizes.label": "Bolsa de premios",
   "prizes.title": "Tres niveles, ocho premios",
   "prizes.text": "Tu nivel depende del hashrate de BTC adicional medio que aportes durante tu periodo de 14 días. Los ganadores se eligen al azar dentro de cada nivel.",
@@ -44,7 +39,6 @@
   "prize.light_snow": "AirPods Pro 3",
   "prize.heavy_snow": "Apple Watch 12",
   "prize.hash_blizzard": "iPhone 17 256GB",
-
   "calc.label": "Tu nivel",
   "calc.title": "¿Cuánto hashrate vas a añadir?",
   "calc.text": "Tu nivel depende del hashrate de BTC adicional que aportes a EMCD. Mueve el control o elige un ejemplo.",
@@ -52,7 +46,6 @@
   "calc.below": "Añade al menos 100 TH/s para participar en el sorteo",
   "calc.result": "Tu nivel",
   "calc.examples": "Ejemplos",
-
   "how.label": "Cómo participar",
   "how.title": "Cuatro pasos hasta el sorteo",
   "how.s1.title": "Activa el código promocional",
@@ -73,7 +66,6 @@
   "how.returning.title": "Vuelve al pool",
   "how.returning.text": "Reconecta tus ASIC y participa con las mismas condiciones.",
   "how.cta": "Unirme a la campaña",
-
   "timeline.label": "Fechas",
   "timeline.title": "Calendario de la campaña",
   "timeline.t1.date": "17 dic",
@@ -86,7 +78,6 @@
   "timeline.t4.text": "Se verifica a los participantes y se sortean los ganadores de cada nivel.",
   "timeline.t5.date": "Resultados",
   "timeline.t5.text": "Los ganadores se anuncian en los canales oficiales de EMCD y se entregan los premios.",
-
   "faq.label": "FAQ",
   "faq.title": "Condiciones de la campaña",
   "faq.q1": "¿Quién puede participar?",
@@ -102,17 +93,17 @@
   "faq.q6": "¿Cómo se eligen los ganadores?",
   "faq.a6": "Al azar dentro de cada nivel, tras verificar a todos los participantes. Los resultados se publican en los canales oficiales de EMCD.",
   "faq.terms_link": "Leer los Términos y Condiciones completos",
-
   "footer.promo": "Código promocional",
   "footer.note": "Los premios se entregan tras la verificación. EMCD puede solicitar información adicional para confirmar la elegibilidad. Las condiciones pueden cambiar; la versión vigente siempre está disponible en este sitio.",
   "footer.terms": "Términos y Condiciones",
   "footer.cta": "Participar",
-
   "consent.text": "Usamos cookies analíticas para entender cómo se usa esta página. Puedes aceptarlas o rechazarlas.",
   "consent.accept": "Aceptar",
   "consent.decline": "Rechazar",
   "consent.privacy": "Política de privacidad",
-
   "terms.back": "Volver a la campaña",
-  "terms.fallback_note": "Los Términos se publican en inglés y ruso. En caso de discrepancia, prevalece la versión en inglés."
+  "terms.fallback_note": "Los Términos se publican en inglés y ruso. En caso de discrepancia, prevalece la versión en inglés.",
+  "ticker.winners": "8 GANADORES",
+  "ticker.promo": "CÓDIGO PROMOCIONAL: LETITHASH",
+  "footer.apple": "Apple no participa ni patrocina esta promoción."
 }

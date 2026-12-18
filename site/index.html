@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="{{i18n.en.meta.description}}">
   <meta name="twitter:image" content="{{site.url}}/og-image.jpg">
 
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -68,7 +68,6 @@
   <main>
     <!-- HERO -->
     <section class="hero" data-section="hero">
-      <img class="hero__bg" src="/assets/miner-fan-beams.webp?v=2" alt="" aria-hidden="true" data-optional>
       <div class="container hero__grid">
         <div class="hero__copy">
           <p class="kicker" data-i18n="hero.kicker"></p>
@@ -99,7 +98,7 @@
           </div>
         </div>
         <div class="hero__art">
-          <img src="/assets/coin-spotlight.webp?v=2" alt="" width="560" height="560" data-optional>
+          <img src="/assets/campaign/hero-badges.webp" alt="" width="1200" height="1361" fetchpriority="high">
         </div>
       </div>
       <div class="container">
@@ -112,6 +111,11 @@
       </div>
     </section>
 
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape--a"><div class="tape__track" data-tape="ticker.winners"></div></div>
+      <div class="tape tape--b"><div class="tape__track" data-tape="ticker.promo"></div></div>
+    </div>
+
     <!-- PRIZES -->
     <section class="section" id="prizes" data-section="prizes">
       <div class="container">
@@ -120,25 +124,43 @@
         <p class="lead" data-i18n="prizes.text"></p>
         <div class="tiers">
           <article class="tier tier--1" data-tier="light_snow">
-            <p class="tier__num"><span data-i18n="prizes.tier"></span> 1</p>
-            <h3 class="tier__name" data-i18n="tier.light_snow"></h3>
-            <p class="tier__range">100–499 <small>TH/s</small></p>
-            <p class="tier__prize" data-i18n="prize.light_snow"></p>
-            <p class="tier__winners">3 <span data-i18n="prizes.winners"></span></p>
+            <div class="tier__media">
+              <img src="/assets/campaign/prize-airpods.webp" alt="" loading="lazy">
+              <div class="tier__tape" aria-hidden="true"><span>3 × AIRPODS PRO</span><span>3 × AIRPODS PRO</span><span>3 × AIRPODS PRO</span><span>3 × AIRPODS PRO</span></div>
+            </div>
+            <div class="tier__body">
+              <p class="tier__num"><span data-i18n="prizes.tier"></span> 1</p>
+              <h3 class="tier__name" data-i18n="tier.light_snow"></h3>
+              <p class="tier__range">100–499 <small>TH/s</small></p>
+              <p class="tier__prize" data-i18n="prize.light_snow"></p>
+              <p class="tier__winners">3 <span data-i18n="prizes.winners"></span></p>
+            </div>
           </article>
           <article class="tier tier--2" data-tier="heavy_snow">
-            <p class="tier__num"><span data-i18n="prizes.tier"></span> 2</p>
-            <h3 class="tier__name" data-i18n="tier.heavy_snow"></h3>
-            <p class="tier__range">500–1,999 <small>TH/s</small></p>
-            <p class="tier__prize" data-i18n="prize.heavy_snow"></p>
-            <p class="tier__winners">3 <span data-i18n="prizes.winners"></span></p>
+            <div class="tier__media">
+              <img src="/assets/campaign/prize-watch.webp" alt="" loading="lazy">
+              <div class="tier__tape" aria-hidden="true"><span>3 × APPLE WATCH</span><span>3 × APPLE WATCH</span><span>3 × APPLE WATCH</span><span>3 × APPLE WATCH</span></div>
+            </div>
+            <div class="tier__body">
+              <p class="tier__num"><span data-i18n="prizes.tier"></span> 2</p>
+              <h3 class="tier__name" data-i18n="tier.heavy_snow"></h3>
+              <p class="tier__range">500–1,999 <small>TH/s</small></p>
+              <p class="tier__prize" data-i18n="prize.heavy_snow"></p>
+              <p class="tier__winners">3 <span data-i18n="prizes.winners"></span></p>
+            </div>
           </article>
           <article class="tier tier--3" data-tier="hash_blizzard">
-            <p class="tier__num"><span data-i18n="prizes.tier"></span> 3</p>
-            <h3 class="tier__name" data-i18n="tier.hash_blizzard"></h3>
-            <p class="tier__range">2,000+ <small>TH/s</small></p>
-            <p class="tier__prize" data-i18n="prize.hash_blizzard"></p>
-            <p class="tier__winners">2 <span data-i18n="prizes.winners"></span></p>
+            <div class="tier__media">
+              <img src="/assets/campaign/prize-iphone.webp" alt="" loading="lazy">
+              <div class="tier__tape" aria-hidden="true"><span>2 × IPHONE 17</span><span>2 × IPHONE 17</span><span>2 × IPHONE 17</span><span>2 × IPHONE 17</span></div>
+            </div>
+            <div class="tier__body">
+              <p class="tier__num"><span data-i18n="prizes.tier"></span> 3</p>
+              <h3 class="tier__name" data-i18n="tier.hash_blizzard"></h3>
+              <p class="tier__range">2,000+ <small>TH/s</small></p>
+              <p class="tier__prize" data-i18n="prize.hash_blizzard"></p>
+              <p class="tier__winners">2 <span data-i18n="prizes.winners"></span></p>
+            </div>
           </article>
         </div>
         <div class="center">
@@ -154,7 +176,6 @@
           <p class="label" data-i18n="calc.label"></p>
           <h2 class="h2" data-i18n="calc.title"></h2>
           <p class="lead" data-i18n="calc.text"></p>
-          <img class="calc__art" src="/assets/asics.webp?v=2" alt="" data-optional>
         </div>
         <div class="calc__card">
           <label class="calc__label" for="hashrate" data-i18n="calc.slider"></label>
@@ -162,6 +183,7 @@
           <input type="range" id="hashrate" min="0" max="3000" step="10" value="200">
           <div class="calc__ticks" aria-hidden="true"><span>0</span><span>1000</span><span>2000</span><span>3000+</span></div>
           <div class="calc__result" id="calc-result" aria-live="polite">
+            <img class="calc__badge" id="calc-badge" src="/assets/campaign/badge-light-snow.webp" alt="" width="64" height="71">
             <p class="calc__result-label" data-i18n="calc.result"></p>
             <p class="calc__result-tier" id="calc-tier"></p>
             <p class="calc__result-prize" id="calc-prize"></p>
@@ -238,6 +260,7 @@
         <p class="footer__promo"><span data-i18n="footer.promo"></span> <code>{{campaign.promo_code}}</code>
           <button type="button" class="promo__copy promo__copy--sm" data-copy="{{campaign.promo_code}}" data-location="footer"><span data-i18n="hero.copy"></span></button></p>
         <p class="footer__note" data-i18n="footer.note"></p>
+        <p class="footer__note footer__note--sm" data-i18n="footer.apple"></p>
         <p class="footer__links">
           <a href="/terms/" data-terms="footer" data-i18n="footer.terms"></a>
         </p>

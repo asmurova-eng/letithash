@@ -66,7 +66,7 @@ for (const [l, d] of Object.entries(dicts)) for (const k of allKeys) if (!(k in 
 
 if (!/^GTM-[A-Z0-9]{4,10}$/.test(cfg.analytics.gtm_id) || cfg.analytics.gtm_id === "GTM-XXXXXXX")
   warnings.push(`analytics.gtm_id is a placeholder (${cfg.analytics.gtm_id}) — analytics will not be sent`);
-for (const f of ["og-image.jpg", "favicon.ico", "favicon.svg"]) if (!fs.existsSync(path.join(DIST, f))) errors.push(`missing ${f}`);
+for (const f of ["og-image.jpg", "favicon.ico", "favicon.png"]) if (!fs.existsSync(path.join(DIST, f))) errors.push(`missing ${f}`);
 
 const uniqWarn = [...new Set(warnings)], uniqErr = [...new Set(errors)];
 console.log(`External links (${external.size}):`); for (const u of [...external].sort()) console.log("  ↗", u);
