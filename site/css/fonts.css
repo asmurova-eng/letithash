@@ -1,3 +1,12 @@
+/* EMCD brand typeface — Roobert PRO (commercial, Displaay). Put licensed web files into site/fonts/roobert/:
+   RoobertPRO-Light.woff2, RoobertPRO-Regular.woff2, RoobertPRO-Medium.woff2, RoobertPRO-SemiBold.woff2, RoobertPRO-Bold.woff2
+   Until then `local()` uses an installed copy, and the site falls back to Inter. */
+@font-face{font-family:"Roobert PRO";font-style:normal;font-weight:300;font-display:swap;src:local("Roobert PRO Light"),local("RoobertPRO-Light"),url(/fonts/roobert/RoobertPRO-Light.woff2) format("woff2")}
+@font-face{font-family:"Roobert PRO";font-style:normal;font-weight:400;font-display:swap;src:local("Roobert PRO Regular"),local("RoobertPRO-Regular"),url(/fonts/roobert/RoobertPRO-Regular.woff2) format("woff2")}
+@font-face{font-family:"Roobert PRO";font-style:normal;font-weight:500;font-display:swap;src:local("Roobert PRO Medium"),local("RoobertPRO-Medium"),url(/fonts/roobert/RoobertPRO-Medium.woff2) format("woff2")}
+@font-face{font-family:"Roobert PRO";font-style:normal;font-weight:600;font-display:swap;src:local("Roobert PRO SemiBold"),local("RoobertPRO-SemiBold"),url(/fonts/roobert/RoobertPRO-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Roobert PRO";font-style:normal;font-weight:700;font-display:swap;src:local("Roobert PRO Bold"),local("RoobertPRO-Bold"),url(/fonts/roobert/RoobertPRO-Bold.woff2) format("woff2")}
+
 /* Inter Variable, self-hosted (copied from @fontsource-variable/inter at build time). No third-party font requests. */
 @font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/inter-cyrillic-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
 @font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/inter-cyrillic-wght-normal.woff2) format("woff2-variations");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}

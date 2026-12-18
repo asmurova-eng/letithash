@@ -68,6 +68,8 @@ if (!/^GTM-[A-Z0-9]{4,10}$/.test(cfg.analytics.gtm_id) || cfg.analytics.gtm_id =
   warnings.push(`analytics.gtm_id is a placeholder (${cfg.analytics.gtm_id}) — analytics will not be sent`);
 for (const f of ["og-image.jpg", "favicon.ico", "favicon.png"]) if (!fs.existsSync(path.join(DIST, f))) errors.push(`missing ${f}`);
 
+if (!fs.existsSync(path.join(DIST, "fonts/roobert/RoobertPRO-Regular.woff2")))
+  warnings.push("Roobert PRO web fonts not found in site/fonts/roobert/ — using fallback font (Inter)");
 const uniqWarn = [...new Set(warnings)], uniqErr = [...new Set(errors)];
 console.log(`External links (${external.size}):`); for (const u of [...external].sort()) console.log("  ↗", u);
 if (uniqWarn.length) { console.log(`\nWarnings (${uniqWarn.length}):`); uniqWarn.forEach((w) => console.log("  ⚠", w)); }

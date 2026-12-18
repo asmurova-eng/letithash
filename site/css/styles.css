@@ -17,7 +17,7 @@
   --radius:20px;
   --radius-sm:12px;
   --container:1200px;
-  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --font:"Roobert PRO","Inter",system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   --header-h:68px;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -52,7 +52,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Header */
 .header{position:sticky;top:0;background:rgba(11,9,20,.72);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);z-index:20}
 .header__row{height:var(--header-h);display:flex;align-items:center;gap:24px}
-.logo img{height:24px;width:auto}
+.logo img{height:24px;width:auto;display:block}
 .logo-text{font-weight:800;letter-spacing:.06em;font-size:20px}
 .nav{display:flex;gap:22px;margin-left:12px}
 .nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}

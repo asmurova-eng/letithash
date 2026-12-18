@@ -103,6 +103,14 @@ for (const f of ["inter-latin-wght-normal.woff2", "inter-latin-ext-wght-normal.w
   fs.copyFileSync(path.join(fontSrc, f), path.join(DIST, "fonts", f));
 }
 
+// Brand font: keep url() sources only for Roobert files that actually exist (no 404s before fonts are added)
+{
+  const fcss = path.join(DIST, "css/fonts.css");
+  const css = read(fcss).replace(/,url\((\/fonts\/roobert\/[^)]+)\) format\("woff2"\)/g, (m, u) =>
+    fs.existsSync(path.join(DIST, u)) ? m : "");
+  fs.writeFileSync(fcss, css);
+}
+
 /* ---------- Generated JS ---------- */
 const publicCfg = {
   site: { url: cfg.site.url, default_language: cfg.site.default_language, languages: LANGS },
@@ -136,6 +144,7 @@ const termsTpl = (l, title, html, note) => `<!doctype html>
 <meta name="description" content="${esc(title)}">
 <meta name="theme-color" content="${cfg.site.theme_color}">
 <link rel="canonical" href="${cfg.site.url}${termsUrls[l].startsWith("/") ? termsUrls[l] : "/terms/"}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="/css/fonts.css?v={{build.hash}}">
@@ -145,7 +154,7 @@ const termsTpl = (l, title, html, note) => `<!doctype html>
 <body>
 <!--ANALYTICS_BODY-->
 <header class="header"><div class="container header__row">
-  <a class="logo" href="/?lang=${l}" aria-label="EMCD"><img src="/assets/emcd-wordmark-light.svg" alt="EMCD" width="92" height="24" onerror="this.outerHTML='<span class=logo-text>EMCD</span>'"></a>
+  <a class="logo" href="/?lang=${l}" aria-label="EMCD"><img src="/assets/emcd-logo-white.svg" alt="EMCD" width="86" height="24" onerror="this.outerHTML='<span class=logo-text>EMCD</span>'"></a>
   <div class="header__right"><a class="btn btn--primary btn--sm" href="${esc(cfg.links.registration)}" data-cta="terms_join">${esc(i18n[l]["nav.join"] || i18n.en["nav.join"])}</a></div>
 </div></header>
 <main class="terms" data-section="terms"><div class="container container--narrow">

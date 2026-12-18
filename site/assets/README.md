@@ -7,7 +7,11 @@
 Extracted from the SMM PDFs with transparency, converted to WebP.
 og-image.jpg (site root) = 16x9-en visual; favicon = Hash Blizzard badge.
 
-## Root of assets/ — from the original letithash.emcd.io
-- emcd-wordmark-light.svg — EMCD logo (header/footer). Until it is imported, the logo falls back to the text "EMCD".
+## Root of assets/
+- emcd-logo-white.svg — official EMCD full logo (white), from the brand Logo pack, viewBox cropped to the logo
+- emcd-e-white.svg — official "E" symbol (white)
+favicon.svg / .ico / .png / apple-touch-icon = official E symbol on brand violet (#7F00FF), rounded.
+
+## From the original letithash.emcd.io (optional)
 Other originals (miner-fan-beams, coin-spotlight, asics, pool-*) are downloaded by the
 **Import original site** workflow for reference and can be swapped in if needed.

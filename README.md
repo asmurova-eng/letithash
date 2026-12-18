@@ -37,6 +37,7 @@ docs/DNS-NAMECHEAP.md      ← DNS-записи для домена
 | Поменять текст на сайте | `site/i18n/<lang>.json` |
 | Ссылка регистрации / промокод / дедлайн таймера | `config/site.config.json` → `links`, `campaign` |
 | Cookie-баннер, страны с opt-in | `config/site.config.json` → `consent` |
+| Фирменный шрифт Roobert PRO | положить `.woff2` в `site/fonts/roobert/` (имена — в README там же) |
 
 ## Локально
 
