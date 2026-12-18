@@ -1,0 +1,40 @@
+name: Import original site
+
+# Run once by hand: Actions → "Import original site" → Run workflow.
+# Downloads letithash.emcd.io (HTML/CSS/JS + all campaign images) and opens a Pull Request with:
+#   - site/assets/*, favicon, og-image  → the real campaign images replace placeholders
+#   - reference/original/*              → exact copy of the original for 1:1 comparison
+# The original site itself is NOT modified in any way (read-only download).
+on:
+  workflow_dispatch:
+    inputs:
+      origin:
+        description: "Original site URL"
+        default: "https://letithash.emcd.io"
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download original site
+        run: bash scripts/import-original.sh
+        env:
+          ORIGIN: ${{ inputs.origin }}
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: import-original
+          commit-message: "Import original campaign assets and reference copy"
+          title: "Import original Let It Hash assets"
+          body: |
+            Automated download of ${{ inputs.origin }}.
+            - `site/assets/`, favicon, og-image: original campaign images
+            - `reference/original/`: full copy of the original page for comparison
+            - `reference/TRACKING-FOUND.txt`, `BACKEND-CALLS.txt`: what the original uses
+            Check the preview, then merge.

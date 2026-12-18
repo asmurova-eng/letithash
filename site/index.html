@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{i18n.en.meta.title}}</title>
+  <meta name="description" content="{{i18n.en.meta.description}}">
+  <meta name="theme-color" content="{{site.theme_color}}">
+  <link rel="canonical" href="{{site.url}}/">
+  <link rel="alternate" hreflang="en" href="{{site.url}}/?lang=en">
+  <link rel="alternate" hreflang="ru" href="{{site.url}}/?lang=ru">
+  <link rel="alternate" hreflang="es" href="{{site.url}}/?lang=es">
+  <link rel="alternate" hreflang="zh" href="{{site.url}}/?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="{{site.url}}/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMCD">
+  <meta property="og:url" content="{{site.url}}/">
+  <meta property="og:title" content="{{i18n.en.meta.title}}">
+  <meta property="og:description" content="{{i18n.en.meta.description}}">
+  <meta property="og:image" content="{{site.url}}/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{i18n.en.meta.title}}">
+  <meta name="twitter:description" content="{{i18n.en.meta.description}}">
+  <meta name="twitter:image" content="{{site.url}}/og-image.jpg">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css?v={{build.hash}}">
+  <link rel="stylesheet" href="/css/styles.css?v={{build.hash}}">
+  <!--ANALYTICS_HEAD-->
+</head>
+<body>
+  <!--ANALYTICS_BODY-->
+  <a class="skip" href="#prizes">Skip to content</a>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="header" id="top">
+    <div class="container header__row">
+      <a class="logo" href="#top" aria-label="EMCD">
+        <img src="/assets/emcd-wordmark-light.svg" alt="EMCD" width="92" height="24" data-fallback="logo">
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#prizes" data-i18n="nav.prizes"></a>
+        <a href="#calc" data-i18n="nav.tier"></a>
+        <a href="#how" data-i18n="nav.how"></a>
+        <a href="#timeline" data-i18n="nav.dates"></a>
+        <a href="#faq" data-i18n="nav.faq"></a>
+      </nav>
+      <div class="header__right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" class="lang__btn" data-lang="en">EN</button>
+          <button type="button" class="lang__btn" data-lang="ru">RU</button>
+          <button type="button" class="lang__btn" data-lang="es">ES</button>
+          <button type="button" class="lang__btn" data-lang="zh">中文</button>
+        </div>
+        <a class="btn btn--primary btn--sm" href="{{links.registration}}" data-cta="header_join" data-i18n="nav.join"></a>
+        <button type="button" class="burger" aria-controls="nav" aria-expanded="false"><span class="sr" data-i18n="nav.menu"></span><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" data-section="hero">
+      <img class="hero__bg" src="/assets/miner-fan-beams.webp?v=2" alt="" aria-hidden="true" data-optional>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="kicker" data-i18n="hero.kicker"></p>
+          <h1 class="hero__title" data-i18n="hero.title"></h1>
+          <p class="hero__subtitle" data-i18n="hero.subtitle"></p>
+          <p class="hero__dates" data-i18n="hero.dates"></p>
+
+          <div class="countdown" id="countdown" data-deadline="{{campaign.join_deadline}}">
+            <p class="countdown__label" data-i18n="countdown.label"></p>
+            <div class="countdown__grid">
+              <div><b data-unit="d">00</b><span data-i18n="countdown.d"></span></div>
+              <div><b data-unit="h">00</b><span data-i18n="countdown.h"></span></div>
+              <div><b data-unit="m">00</b><span data-i18n="countdown.m"></span></div>
+              <div><b data-unit="s">00</b><span data-i18n="countdown.s"></span></div>
+            </div>
+            <p class="countdown__closed" hidden data-i18n="countdown.closed"></p>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="{{links.registration}}" data-cta="hero_start_mining" data-i18n="hero.cta"></a>
+            <div class="promo">
+              <span class="promo__label" data-i18n="hero.promo_label"></span>
+              <code class="promo__code">{{campaign.promo_code}}</code>
+              <button type="button" class="promo__copy" data-copy="{{campaign.promo_code}}" data-location="hero">
+                <span data-i18n="hero.copy"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="hero__art">
+          <img src="/assets/coin-spotlight.webp?v=2" alt="" width="560" height="560" data-optional>
+        </div>
+      </div>
+      <div class="container">
+        <ul class="stats">
+          <li><b>8</b><span data-i18n="stats.prizes"></span></li>
+          <li><b>3</b><span data-i18n="stats.tiers"></span></li>
+          <li><b>14</b><span data-i18n="stats.days"></span></li>
+          <li><b>100</b><span data-i18n="stats.min"></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRIZES -->
+    <section class="section" id="prizes" data-section="prizes">
+      <div class="container">
+        <p class="label" data-i18n="prizes.label"></p>
+        <h2 class="h2" data-i18n="prizes.title"></h2>
+        <p class="lead" data-i18n="prizes.text"></p>
+        <div class="tiers">
+          <article class="tier tier--1" data-tier="light_snow">
+            <p class="tier__num"><span data-i18n="prizes.tier"></span> 1</p>
+            <h3 class="tier__name" data-i18n="tier.light_snow"></h3>
+            <p class="tier__range">100–499 <small>TH/s</small></p>
+            <p class="tier__prize" data-i18n="prize.light_snow"></p>
+            <p class="tier__winners">3 <span data-i18n="prizes.winners"></span></p>
+          </article>
+          <article class="tier tier--2" data-tier="heavy_snow">
+            <p class="tier__num"><span data-i18n="prizes.tier"></span> 2</p>
+            <h3 class="tier__name" data-i18n="tier.heavy_snow"></h3>
+            <p class="tier__range">500–1,999 <small>TH/s</small></p>
+            <p class="tier__prize" data-i18n="prize.heavy_snow"></p>
+            <p class="tier__winners">3 <span data-i18n="prizes.winners"></span></p>
+          </article>
+          <article class="tier tier--3" data-tier="hash_blizzard">
+            <p class="tier__num"><span data-i18n="prizes.tier"></span> 3</p>
+            <h3 class="tier__name" data-i18n="tier.hash_blizzard"></h3>
+            <p class="tier__range">2,000+ <small>TH/s</small></p>
+            <p class="tier__prize" data-i18n="prize.hash_blizzard"></p>
+            <p class="tier__winners">2 <span data-i18n="prizes.winners"></span></p>
+          </article>
+        </div>
+        <div class="center">
+          <a class="btn btn--primary" href="{{links.registration}}" data-cta="prizes_create_account" data-i18n="prizes.cta"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="section section--alt" id="calc" data-section="calculator">
+      <div class="container calc">
+        <div class="calc__copy">
+          <p class="label" data-i18n="calc.label"></p>
+          <h2 class="h2" data-i18n="calc.title"></h2>
+          <p class="lead" data-i18n="calc.text"></p>
+          <img class="calc__art" src="/assets/asics.webp?v=2" alt="" data-optional>
+        </div>
+        <div class="calc__card">
+          <label class="calc__label" for="hashrate" data-i18n="calc.slider"></label>
+          <p class="calc__value"><output id="hashrate-out">200</output> <small>TH/s</small></p>
+          <input type="range" id="hashrate" min="0" max="3000" step="10" value="200">
+          <div class="calc__ticks" aria-hidden="true"><span>0</span><span>1000</span><span>2000</span><span>3000+</span></div>
+          <div class="calc__result" id="calc-result" aria-live="polite">
+            <p class="calc__result-label" data-i18n="calc.result"></p>
+            <p class="calc__result-tier" id="calc-tier"></p>
+            <p class="calc__result-prize" id="calc-prize"></p>
+          </div>
+          <p class="calc__examples-label" data-i18n="calc.examples"></p>
+          <div class="calc__examples">
+            <button type="button" class="chip" data-hashrate="200">1 × S21 · 200</button>
+            <button type="button" class="chip" data-hashrate="600">3 × S21 · 600</button>
+            <button type="button" class="chip" data-hashrate="2000">10 × S21 · 2000</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO JOIN -->
+    <section class="section" id="how" data-section="how_to_join">
+      <div class="container">
+        <p class="label" data-i18n="how.label"></p>
+        <h2 class="h2" data-i18n="how.title"></h2>
+        <ol class="steps">
+          <li><span class="steps__n">01</span><h3 data-i18n="how.s1.title"></h3><p data-i18n="how.s1.text"></p></li>
+          <li><span class="steps__n">02</span><h3 data-i18n="how.s2.title"></h3><p data-i18n="how.s2.text"></p></li>
+          <li><span class="steps__n">03</span><h3 data-i18n="how.s3.title"></h3><p data-i18n="how.s3.text"></p></li>
+          <li><span class="steps__n">04</span><h3 data-i18n="how.s4.title"></h3><p data-i18n="how.s4.text"></p></li>
+        </ol>
+        <div class="notes">
+          <article class="note"><p class="note__label" data-i18n="how.new.label"></p><h3 data-i18n="how.new.title"></h3><p data-i18n="how.new.text"></p></article>
+          <article class="note"><p class="note__label" data-i18n="how.existing.label"></p><h3 data-i18n="how.existing.title"></h3><p data-i18n="how.existing.text"></p></article>
+          <article class="note"><p class="note__label" data-i18n="how.returning.label"></p><h3 data-i18n="how.returning.title"></h3><p data-i18n="how.returning.text"></p></article>
+        </div>
+        <div class="center">
+          <a class="btn btn--primary" href="{{links.registration}}" data-cta="how_join_campaign" data-i18n="how.cta"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section section--alt" id="timeline" data-section="timeline">
+      <div class="container">
+        <p class="label" data-i18n="timeline.label"></p>
+        <h2 class="h2" data-i18n="timeline.title"></h2>
+        <ol class="timeline">
+          <li><b data-i18n="timeline.t1.date"></b><p data-i18n="timeline.t1.text"></p></li>
+          <li><b data-i18n="timeline.t2.date"></b><p data-i18n="timeline.t2.text"></p></li>
+          <li><b data-i18n="timeline.t3.date"></b><p data-i18n="timeline.t3.text"></p></li>
+          <li><b data-i18n="timeline.t4.date"></b><p data-i18n="timeline.t4.text"></p></li>
+          <li><b data-i18n="timeline.t5.date"></b><p data-i18n="timeline.t5.text"></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" data-section="faq">
+      <div class="container container--narrow">
+        <p class="label" data-i18n="faq.label"></p>
+        <h2 class="h2" data-i18n="faq.title"></h2>
+        <div class="faq">
+          <details data-faq="who_can_join"><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+          <details data-faq="additional_hashrate"><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
+          <details data-faq="join_deadline"><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
+          <details data-faq="which_coin"><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
+          <details data-faq="multiple_prizes"><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
+          <details data-faq="winner_selection"><summary data-i18n="faq.q6"></summary><p data-i18n="faq.a6"></p></details>
+        </div>
+        <p class="center"><a class="link-arrow" href="/terms/" data-terms="faq" data-i18n="faq.terms_link"></a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-section="footer">
+    <div class="container footer__grid">
+      <div>
+        <img src="/assets/emcd-wordmark-light.svg" alt="EMCD" width="92" height="24" data-fallback="logo">
+        <p class="footer__promo"><span data-i18n="footer.promo"></span> <code>{{campaign.promo_code}}</code>
+          <button type="button" class="promo__copy promo__copy--sm" data-copy="{{campaign.promo_code}}" data-location="footer"><span data-i18n="hero.copy"></span></button></p>
+        <p class="footer__note" data-i18n="footer.note"></p>
+        <p class="footer__links">
+          <a href="/terms/" data-terms="footer" data-i18n="footer.terms"></a>
+        </p>
+      </div>
+      <div class="footer__cta">
+        <a class="btn btn--primary btn--lg" href="{{links.registration}}" data-cta="footer_join" data-i18n="footer.cta"></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="consent" id="consent" hidden role="dialog" aria-live="polite" aria-label="Cookies">
+    <p><span data-i18n="consent.text"></span> <a id="consent-privacy" href="#" hidden data-i18n="consent.privacy"></a></p>
+    <div class="consent__btns">
+      <button type="button" class="btn btn--ghost btn--sm" data-consent="denied" data-i18n="consent.decline"></button>
+      <button type="button" class="btn btn--primary btn--sm" data-consent="granted" data-i18n="consent.accept"></button>
+    </div>
+  </div>
+
+  <script src="/js/config.js?v={{build.hash}}"></script>
+  <script src="/js/i18n.js?v={{build.hash}}"></script>
+  <script src="/js/analytics.js?v={{build.hash}}"></script>
+  <script src="/js/app.js?v={{build.hash}}"></script>
+</body>
+</html>
