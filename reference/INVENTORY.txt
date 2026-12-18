@@ -1,0 +1,15 @@
+./apple-touch-icon.png
+./assets/arrow-up-right.svg
+./assets/asics.webp
+./assets/coin-spotlight.webp
+./assets/emcd-wordmark-light.svg
+./assets/miner-fan-beams.webp
+./assets/pool-btc-silver.webp
+./assets/pool-coins-stack.webp
+./favicon.ico
+./favicon.svg
+./icon-192.png
+./icon-512.png
+./index.html
+./og-image.jpg
+./site.webmanifest

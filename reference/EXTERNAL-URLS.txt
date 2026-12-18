@@ -1,0 +1,8 @@
+https://emcd.io/auth/registration
+https://emcd.io/auth/registration?promo=LETITHASH
+https://fonts.googleapis.com
+https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap
+https://fonts.gstatic.com
+https://letithash.emcd.io/
+https://letithash.emcd.io/og-image.jpg
+https://www.googletagmanager.com/gtag/js?id=G-TK6M5N27DJ
