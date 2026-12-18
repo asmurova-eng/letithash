@@ -18,18 +18,18 @@ page → window.dataLayer → Google Tag Manager → GA4
 4. In GTM → Variables → `GA4 Measurement ID`, replace `G-XXXXXXXXXX` with your real ID.
 5. Copy the container ID (`GTM-XXXXXXX`) into `config/site.config.json` → `analytics.gtm_id`, then commit. You can also set it as a repository Variable named `GTM_ID`.
 6. Test with GTM **Preview** on `https://letithash.com` and GA4 **DebugView**. Then click **Submit / Publish** in GTM.
-7. **GA4 → Admin → Custom definitions**: create event-scoped custom dimensions for `cta_id`, `cta_location`, `outbound_type`, `click_location`, `language_to`, `tier`, `faq_id`, `section_id`, `page_language`. Create a custom metric for `hashrate_ths`.
+7. **GA4 → Admin → Custom definitions**: create event-scoped custom dimensions for `cta_id`, `cta_location`, `outbound_type`, `click_location`, `language_to`, `tier`, `faq_id`, `section_id`, `page_language`, `social_network`. Create a custom metric for `hashrate_ths`.
 
 ## Events
 
 | Event | When | Parameters |
 |---|---|---|
 | `page_view` | automatic (GA4) | UTM, referrer, device, geo — GA4 collects these itself |
-| `cta_click` | click on a CTA button | `cta_id` (header_join, hero_start_mining, prizes_create_account, how_join_campaign, footer_join, terms_join), `cta_text`, `cta_location`, `link_url` |
-| `outbound_click` | any link leaving the site | `link_url`, `link_domain`, `outbound_type` = `emcd_registration` / `emcd` / `external` |
+| `cta_click` | click on a CTA button | `cta_id` (header_join, hero_start_mining, prizes_create_account, how_join_campaign, footer_join, mobile_sticky_join, terms_join), `cta_text`, `cta_location`, `link_url` |
+| `outbound_click` | any link leaving the site | `link_url`, `link_domain`, `outbound_type` = `emcd_registration` / `emcd` / `social` / `external`, `social_network` (telegram / x / linkedin) |
 | `terms_click` | click on the T&C link | `click_location` (faq / footer), `terms_language` |
 | `language_select` | language switch | `language_from`, `language_to` |
-| `promo_code_copy` | click on Copy | `click_location` (hero / footer) |
+| `promo_code_copy` | click on Copy | `click_location` (hero / footer / sticky) |
 | `tier_calculator` | calculator use (once, 0.8 s after the slider stops) | `hashrate_ths`, `tier`, `method` (slider / example) |
 | `faq_open` | an FAQ question is opened | `faq_id` |
 | `nav_click` | menu anchor click | `nav_target` |

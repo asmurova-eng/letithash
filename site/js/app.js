@@ -31,6 +31,12 @@
       a.setAttribute("href", termsUrl);
       if (/^https?:/.test(termsUrl)) { a.target = "_blank"; a.rel = "noopener"; } else { a.removeAttribute("target"); }
     });
+    var soc = (CFG.links && CFG.links.social) || {};
+    document.querySelectorAll("a[data-social]").forEach(function (a) {
+      var v = soc[a.getAttribute("data-social")];
+      if (v && typeof v === "object") v = v[next] || v.en;
+      if (v) a.setAttribute("href", v);
+    });
     try { localStorage.setItem("lih_lang", next); } catch (e) {}
     if (userAction) {
       try {
@@ -160,34 +166,97 @@
     if (img.complete && img.naturalWidth === 0) swap(); else img.addEventListener("error", swap);
   });
 
-  /* ---------- Snow ---------- */
+  /* ---------- Snow: twinkling overlay above all content (pointer-events: none) ---------- */
   (function snow() {
     var c = document.getElementById("snow");
     if (!c || !c.getContext || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    var ctx = c.getContext("2d"), flakes = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), running = true;
-    function size() {
-      W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(120, W * H / 14000));
-      flakes = [];
-      for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .4, s: Math.random() * .6 + .25, d: Math.random() * Math.PI * 2 });
+    var ctx = c.getContext("2d"), flakes = [], W, H, running = true, last = 0;
+    var mobile = window.matchMedia && matchMedia("(max-width: 860px)").matches;
+    var dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+    function rand(a, b) { return a + Math.random() * (b - a); }
+    function make(y) {
+      var sparkle = Math.random() < 0.08;                 // a few bigger glinting flakes
+      return {
+        x: Math.random() * W, y: y == null ? Math.random() * H : y,
+        r: sparkle ? rand(1.4, 2.4) : rand(0.5, 1.6),
+        vy: rand(0.25, 0.9) * (sparkle ? 0.7 : 1), sway: rand(0.2, 0.7), d: Math.random() * 6.28,
+        tw: rand(1.2, 3.2), ph: Math.random() * 6.28,     // twinkle speed / phase
+        a: rand(0.35, 0.85), sparkle: sparkle,
+        hue: Math.random() < 0.25 ? "200,188,255" : "255,255,255"   // some lavender flakes
+      };
     }
-    function frame() {
+    function size() {
+      W = c.clientWidth; H = c.clientHeight;
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(mobile ? 70 : 150, W * H / (mobile ? 9000 : 11000)));
+      flakes = []; for (var i = 0; i < n; i++) flakes.push(make());
+    }
+    function frame(t) {
       if (!running) return;
+      var dt = Math.min(2, last ? (t - last) / 16.7 : 1); last = t;
+      var s = t / 1000;
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = "rgba(255,255,255,.8)";
-      ctx.beginPath();
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
-        f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .3;
-        if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
-        ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.vy * dt; f.d += 0.012 * dt; f.x += Math.sin(f.d) * f.sway * dt;
+        if (f.y > H + 6) { flakes[i] = make(-6); continue; }
+        if (f.x < -6) f.x = W + 6; else if (f.x > W + 6) f.x = -6;
+        var tw = 0.5 + 0.5 * Math.sin(s * f.tw + f.ph);               // 0..1 shimmer
+        var alpha = f.a * (0.35 + 0.65 * tw);
+        ctx.fillStyle = "rgba(" + f.hue + "," + alpha.toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+        if (f.sparkle && tw > 0.72) {                                   // glint: soft glow + cross rays
+          var k = (tw - 0.72) / 0.28, L = f.r * (3 + 4 * k);
+          ctx.fillStyle = "rgba(" + f.hue + "," + (0.18 * k).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 3.2, 0, 6.2832); ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255," + (0.75 * k).toFixed(3) + ")"; ctx.lineWidth = 0.7;
+          ctx.beginPath(); ctx.moveTo(f.x - L, f.y); ctx.lineTo(f.x + L, f.y); ctx.moveTo(f.x, f.y - L); ctx.lineTo(f.x, f.y + L); ctx.stroke();
+        }
       }
-      ctx.fill();
       requestAnimationFrame(frame);
     }
-    document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) requestAnimationFrame(frame); });
-    window.addEventListener("resize", size);
+    document.addEventListener("visibilitychange", function () { running = !document.hidden; last = 0; if (running) requestAnimationFrame(frame); });
+    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(size, 150); });
     size(); requestAnimationFrame(frame);
+  })();
+
+  /* ---------- Swipe dots for tier / note carousels on mobile ---------- */
+  document.querySelectorAll(".tiers,.notes").forEach(function (track) {
+    var items = track.children, hint = document.createElement("div");
+    hint.className = "swipe-hint"; hint.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < items.length; i++) hint.appendChild(document.createElement("i"));
+    track.parentNode.insertBefore(hint, track.nextSibling);
+    function upd() {
+      if (getComputedStyle(track).display !== "flex") { hint.style.display = "none"; return; }
+      hint.style.display = "";
+      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+      for (var j = 0; j < items.length; j++) {
+        var c = items[j].offsetLeft + items[j].offsetWidth / 2, dd = Math.abs(c - mid);
+        if (dd < bd) { bd = dd; best = j; }
+      }
+      for (var k = 0; k < hint.children.length; k++) hint.children[k].classList.toggle("is-on", k === best);
+    }
+    track.addEventListener("scroll", function () { requestAnimationFrame(upd); }, { passive: true });
+    window.addEventListener("resize", upd); upd();
+  });
+
+  /* ---------- Mobile sticky CTA: visible once the hero button is off-screen, hidden over the footer ---------- */
+  (function sticky() {
+    var bar = document.getElementById("sticky-cta");
+    var hero = document.querySelector('[data-cta="hero_start_mining"]');
+    var foot = document.querySelector(".footer");
+    if (!bar || !hero || !("IntersectionObserver" in window)) return;
+    var heroVisible = true, footVisible = false;
+    function upd() {
+      var consent = document.getElementById("consent");
+      var show = !heroVisible && !footVisible && !(consent && !consent.hidden);
+      bar.classList.toggle("is-visible", show);
+      bar.setAttribute("aria-hidden", String(!show));
+      bar.querySelectorAll("a,button").forEach(function (el) { el.tabIndex = show ? 0 : -1; });
+    }
+    new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; upd(); }).observe(hero);
+    if (foot) new IntersectionObserver(function (e) { footVisible = e[0].isIntersecting; upd(); }).observe(foot);
+    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-consent]")) setTimeout(upd, 0); });
   })();
 
   applyLang(lang, false);

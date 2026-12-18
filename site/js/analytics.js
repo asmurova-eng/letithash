@@ -5,7 +5,7 @@
  *
  * Events (all carry campaign_id + page_language):
  *   cta_click         cta_id, cta_text, cta_location, link_url
- *   outbound_click    link_url, link_domain, outbound_type (emcd_registration | emcd | external)
+ *   outbound_click    link_url, link_domain, outbound_type (emcd_registration | emcd | social | external), social_network
  *   terms_click       click_location, terms_language
  *   language_select   language_from, language_to
  *   promo_code_copy   click_location
@@ -148,7 +148,8 @@
       track("outbound_click", {
         link_url: url.href,
         link_domain: url.hostname,
-        outbound_type: registrationLike(url) ? "emcd_registration" : (shouldDecorate(url) ? "emcd" : "external"),
+        outbound_type: a.hasAttribute("data-social") ? "social" : (registrationLike(url) ? "emcd_registration" : (shouldDecorate(url) ? "emcd" : "external")),
+        social_network: a.getAttribute("data-social") || undefined,
         click_location: loc
       });
     }

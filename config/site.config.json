@@ -1,14 +1,17 @@
 {
   "_comment": "Единственный файл с настройками сайта. Код трогать не нужно. После изменения и коммита в main сайт пересоберётся сам за ~1-2 минуты.",
-
   "site": {
     "url": "https://letithash.com",
     "original_url": "https://letithash.emcd.io",
     "default_language": "en",
-    "languages": ["en", "ru", "es", "zh"],
+    "languages": [
+      "en",
+      "ru",
+      "es",
+      "zh"
+    ],
     "theme_color": "#0b0914"
   },
-
   "campaign": {
     "name": "Let It Hash",
     "id": "let_it_hash_2026",
@@ -17,23 +20,46 @@
     "join_deadline": "2027-01-09T23:59:59Z",
     "min_hashrate_ths": 100,
     "tiers": [
-      { "id": "light_snow",    "min": 100,  "max": 499,  "winners": 3 },
-      { "id": "heavy_snow",    "min": 500,  "max": 1999, "winners": 3 },
-      { "id": "hash_blizzard", "min": 2000, "max": null, "winners": 2 }
+      {
+        "id": "light_snow",
+        "min": 100,
+        "max": 499,
+        "winners": 3
+      },
+      {
+        "id": "heavy_snow",
+        "min": 500,
+        "max": 1999,
+        "winners": 3
+      },
+      {
+        "id": "hash_blizzard",
+        "min": 2000,
+        "max": null,
+        "winners": 2
+      }
     ]
   },
-
   "links": {
     "registration": "https://emcd.io/auth/registration?promo=LETITHASH",
     "emcd_home": "https://emcd.io",
     "social": {
-      "telegram_en": "https://t.me/emcdworld",
-      "telegram_ru": "https://t.me/Emcdnews",
-      "x": "https://x.com/emcd_io",
-      "linkedin": "https://hk.linkedin.com/company/emcd-io"
+      "_comment": "Проверено 18.12.2026 по ссылкам на emcd.io и описаниям каналов. Telegram выбирается по языку страницы.",
+      "telegram": {
+        "en": "https://t.me/emcdworld",
+        "ru": "https://t.me/Emcdnews",
+        "es": "https://t.me/emcdworld",
+        "zh": "https://t.me/emcd_zh"
+      },
+      "x": {
+        "en": "https://x.com/emcd_io",
+        "ru": "https://x.com/emcd_io",
+        "es": "https://x.com/emcd_io",
+        "zh": "https://x.com/emcd_zh"
+      },
+      "linkedin": "https://www.linkedin.com/company/emcdtechltd/"
     }
   },
-
   "terms": {
     "_comment": "По умолчанию T&C — страницы на этом же сайте, текст берётся из content/terms/<lang>.md. Чтобы вести на внешний документ, впишите URL в external_url (для каждого языка можно отдельно). Для языков без своего файла показывается английская версия.",
     "version": "1.0",
@@ -44,7 +70,6 @@
       "zh": ""
     }
   },
-
   "analytics": {
     "_comment": "GTM ID вида GTM-XXXXXXX. Пока стоит плейсхолдер — GTM не загружается, события пишутся только в window.dataLayer (видно в консоли). GA4 ID вписывается в сам GTM-контейнер, сюда не нужен.",
     "gtm_id": "GTM-NKNVW2N2",
@@ -55,14 +80,59 @@
       "utm_medium": "referral",
       "utm_campaign": "let_it_hash"
     },
-    "passthrough_params": ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id", "gclid", "fbclid", "yclid", "ref"],
-    "decorate_domains": ["emcd.io"]
+    "passthrough_params": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term",
+      "utm_id",
+      "gclid",
+      "fbclid",
+      "yclid",
+      "ref"
+    ],
+    "decorate_domains": [
+      "emcd.io"
+    ]
   },
-
   "consent": {
     "_comment": "Google Consent Mode v2. banner: 'all' — баннер всем; 'none' — без баннера. denied_regions — страны (ISO 3166-1), где аналитика выключена до согласия. Финальное решение — за Legal.",
     "banner": "all",
-    "denied_regions": ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"],
+    "denied_regions": [
+      "AT",
+      "BE",
+      "BG",
+      "HR",
+      "CY",
+      "CZ",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "DE",
+      "GR",
+      "HU",
+      "IE",
+      "IT",
+      "LV",
+      "LT",
+      "LU",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SK",
+      "SI",
+      "ES",
+      "SE",
+      "IS",
+      "LI",
+      "NO",
+      "GB",
+      "CH"
+    ],
     "privacy_policy_url": ""
   }
 }
