@@ -10,6 +10,13 @@ page → window.dataLayer → Google Tag Manager → GA4
 - The GTM ID is set in `config/site.config.json` → `analytics.gtm_id`. While it is `GTM-XXXXXXX`, GTM does not load. Events are still written to `dataLayer`, so you can see them in the browser console with `dataLayer`.
 - The GA4 Measurement ID (`G-…`) lives **inside GTM**, in the variable `GA4 Measurement ID`. It is not stored in the repository.
 
+## Current setup
+- GTM container: `GTM-NKNVW2N2` (created for this campaign)
+- GA4: property **emcd.io web**, stream **emcd.io**, Measurement ID `G-TK6M5N27DJ` — the same property as emcd.io, so the landing → registration path is one journey.
+- Filter landing traffic in GA4 reports by **Hostname = letithash.com**.
+- Do NOT change Enhanced measurement on the emcd.io stream (it affects the main site). The landing sends its own event names, so nothing is double-counted.
+- Cross-domain (GA4 admin): stream emcd.io → Configure tag settings → Configure your domains: `letithash.com`, `emcd.io`; List unwanted referrals: `letithash.com`.
+
 ## Setup (once)
 
 1. **GA4**: create a Web data stream for `https://letithash.com`. Copy the Measurement ID `G-XXXXXXXXXX`.

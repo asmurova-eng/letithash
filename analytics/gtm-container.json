@@ -7,7 +7,7 @@
     "containerId": "0",
     "containerVersionId": "0",
     "name": "Let It Hash — GA4 base",
-    "description": "GA4 Google tag + one event tag for all Let It Hash dataLayer events. Replace G-XXXXXXXXXX in variable 'GA4 Measurement ID'.",
+    "description": "GA4 (emcd.io web, stream emcd.io, G-TK6M5N27DJ) + one event tag for all Let It Hash dataLayer events.",
     "container": {
       "path": "accounts/0/containers/0",
       "accountId": "0",
@@ -436,7 +436,7 @@
           {
             "type": "TEMPLATE",
             "key": "value",
-            "value": "G-XXXXXXXXXX"
+            "value": "G-TK6M5N27DJ"
           }
         ]
       },
