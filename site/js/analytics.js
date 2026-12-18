@@ -71,18 +71,32 @@
     return (A.decorate_domains || []).some(function (d) { return host === d || host.slice(-(d.length + 1)) === "." + d; });
   }
 
+  /*
+   * Every link to emcd.io gets UTM tags:
+   *   utm_source / utm_medium / utm_campaign / utm_term — where the visitor originally came from
+   *       (their own UTM tags on arrival; if none — defaults from config: letithash.com / referral / let_it_hash)
+   *   utm_content — WHICH BUTTON was clicked (data-cta id, e.g. hero_start_mining).
+   *       If the visitor arrived with their own utm_content (e.g. an ad creative), it is kept: "<theirs>__<button>".
+   *   Click IDs (gclid, fbclid, yclid) and utm_id are passed through unchanged. promo=LETITHASH is never touched.
+   */
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term"];
+  function ctaIdFor(a) {
+    return a.getAttribute("data-cta") || slug(sectionOf(a) + "_" + (a.textContent || "").trim());
+  }
   function decorate(a) {
     var url;
     try { url = new URL(a.getAttribute("href"), window.location.href); } catch (e) { return; }
     if (!/^https?:$/.test(url.protocol) || !shouldDecorate(url)) return;
-    var params = attribution;
-    if (!params || !params.utm_source) {
-      // No campaign tags on arrival: mark the traffic as coming from this site (defaults from config).
-      params = Object.assign({}, A.utm_defaults || {}, params || {});
-      delete params._comment;
-    }
-    Object.keys(params).forEach(function (k) {
-      if (!url.searchParams.has(k)) url.searchParams.set(k, params[k]);
+    var p = attribution || {}, d = A.utm_defaults || {};
+    var hasOwn = !!p.utm_source;
+    UTM_KEYS.forEach(function (k) {
+      var v = hasOwn ? p[k] : d[k];
+      if (v) url.searchParams.set(k, v); else url.searchParams.delete(k);
+    });
+    var cta = ctaIdFor(a);
+    url.searchParams.set("utm_content", p.utm_content ? p.utm_content + "__" + cta : cta);
+    (A.passthrough_params || []).forEach(function (k) {
+      if (UTM_KEYS.indexOf(k) === -1 && k !== "utm_content" && p[k]) url.searchParams.set(k, p[k]);
     });
     a.setAttribute("href", url.toString());
   }
@@ -130,6 +144,8 @@
       track("nav_click", { nav_target: url.hash.slice(1), click_location: loc });
       return;
     }
+
+    if (shouldDecorate(url)) { decorate(a); url = new URL(a.getAttribute("href"), location.href); }
 
     if (a.hasAttribute("data-cta") || registrationLike(url)) {
       track("cta_click", {

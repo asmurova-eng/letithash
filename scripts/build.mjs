@@ -211,6 +211,16 @@ for (const file of walk(DIST).filter((f) => f.endsWith(".html"))) {
   if (html.includes("<!--ANALYTICS_BODY-->")) html = html.replace("<!--ANALYTICS_BODY-->", bodySnippet);
   else if (bodySnippet && !html.includes("googletagmanager.com/ns.html")) html = html.replace(/<body([^>]*)>/i, `<body$1>${bodySnippet}`);
 
+  // Per-button UTM defaults baked into every EMCD CTA link (analytics.js replaces them with the visitor's own tags)
+  html = html.replace(/<a\b([^>]*?)\bhref="([^"]+)"([^>]*?)\bdata-cta="([^"]+)"([^>]*)>/g, (m, pre, href, mid, cta, post) => {
+    let u;
+    try { u = new URL(href.replace(/&amp;/g, "&")); } catch { return m; }
+    if (!(cfg.analytics.decorate_domains || []).some((d) => u.hostname === d || u.hostname.endsWith("." + d))) return m;
+    for (const [k, v] of Object.entries(cfg.analytics.utm_defaults || {})) if (k.startsWith("utm_")) u.searchParams.set(k, v);
+    u.searchParams.set("utm_content", cta);
+    return `<a${pre}href="${esc(u.toString())}"${mid}data-cta="${cta}"${post}>`;
+  });
+
   // No dependencies on the original subdomain
   html = html.split(`https://${originHost}`).join(cfg.site.url).split(`//${originHost}`).join(cfg.site.url.replace(/^https?:/, ""));
 

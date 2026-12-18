@@ -75,7 +75,7 @@
     "gtm_id": "GTM-NKNVW2N2",
     "debug": false,
     "utm_defaults": {
-      "_comment": "Подставляются в ссылки на emcd.io, если посетитель пришёл без своих UTM. Свои UTM посетителя всегда имеют приоритет.",
+      "_comment": "UTM для ссылок на emcd.io, если посетитель пришёл без своих UTM (иначе передаются его метки). utm_content всегда = id кнопки (hero_start_mining и т.д.).",
       "utm_source": "letithash.com",
       "utm_medium": "referral",
       "utm_campaign": "let_it_hash"
